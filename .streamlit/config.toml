@@ -1,0 +1,24 @@
+[theme]
+base = "light"
+primaryColor = "#164E63"
+backgroundColor = "#EEF2F1"
+secondaryBackgroundColor = "#F4F6F5"
+textColor = "#16262E"
+linkColor = "#164E63"
+borderColor = "#E3E8E7"
+baseRadius = "10px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[server]
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
