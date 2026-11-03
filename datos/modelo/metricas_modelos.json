@@ -1,0 +1,59 @@
+{
+  "generado": "2026-11-01 18:31:43",
+  "datos": {
+    "filas": 541539,
+    "train": 379077,
+    "test": 162462,
+    "split": "70/30, set.seed(123)",
+    "ponderado": false
+  },
+  "formalidad": {
+    "modelo": "LightGBM sin tipo_contrato",
+    "target": "empleo_formal_pleno",
+    "rondas": 924,
+    "umbral": 0.5,
+    "AUC_IC95": [0.867068, 0.870527],
+    "AUC": 0.868797,
+    "Accuracy": 0.792462,
+    "Sensibilidad": 0.848675,
+    "Especificidad": 0.726836,
+    "Precision": 0.783882,
+    "F1": 0.814993,
+    "Brier": 0.144474,
+    "VP": 74265,
+    "VN": 54480,
+    "FP": 20475,
+    "FN": 13242
+  },
+  "ingreso": {
+    "modelo": "LightGBM sin tipo_contrato",
+    "target": "log1p(ingreso_laboral_total)",
+    "rondas": 321,
+    "R2": 0.621261,
+    "RMSE_log": 0.42203,
+    "MAPE": 34.195599,
+    "MAE": 584691.182717,
+    "MedAE": 268491.253123,
+    "Cociente_mediano": 0.990703,
+    "Cobertura_80": 79.977472,
+    "Ancho_mediano_80": 1261515.169423,
+    "metodo_intervalo": "expm1(pred_log + q10/q90 de residuos OOF por grupo)",
+    "cuantiles_oof": [
+      {
+        "grupo": "Posgrado gran ciudad",
+        "q10": -0.615305,
+        "q90": 0.650727
+      },
+      {
+        "grupo": "Posgrado resto",
+        "q10": -0.536452,
+        "q90": 0.526952
+      },
+      {
+        "grupo": "Sin posgrado",
+        "q10": -0.423727,
+        "q90": 0.437524
+      }
+    ]
+  }
+}

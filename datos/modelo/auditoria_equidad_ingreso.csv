@@ -1,0 +1,44 @@
+dimension,grupo,n,mediana_real,mediana_pred,cociente,mape,cobertura_80,marca
+Total,Total,162462,1423500,1410540,0.991,34.2,79.98,
+sexo,Femenino,79688,1400000,1333584,0.953,37.53,77.69,
+sexo,Masculino,82774,1423500,1465095,1.029,30.99,82.18,
+tramo_edad,15–17,894,600000,557516,0.929,87.8,44.18,cobertura fuera de 75-85%
+tramo_edad,18–28,39481,1300000,1266505,0.974,34.51,80.8,
+tramo_edad,29–40,54317,1423500,1474462,1.036,31.33,82.08,
+tramo_edad,41–60,58219,1450000,1483149,1.023,34.23,79.31,
+tramo_edad,60+,9551,1423500,1375133,0.966,44.02,72.07,cobertura fuera de 75-85%
+departamento,Amazonas,624,2000000,1840978,0.92,22.13,88.46,cobertura fuera de 75-85%
+departamento,Antioquia,13590,1500000,1515153,1.01,37.21,79.6,
+departamento,Arauca,701,1300000,1287224,0.99,25.86,84.45,
+departamento,Atlántico,7159,1423500,1419051,0.997,32.54,80.42,
+departamento,Bogotá D.C.,8163,1623000,1637159,1.009,40.89,78,
+departamento,Bolívar,5649,1423500,1509823,1.061,24.59,85.27,cobertura fuera de 75-85%
+departamento,Boyacá,6242,1423500,1388987,0.976,37.74,77.96,
+departamento,Caldas,9885,1423500,1399847,0.983,32.13,81.6,
+departamento,Caquetá,4733,1430000,1384079,0.968,34.36,81.53,
+departamento,Casanare,1282,1500000,1495793,0.997,27.58,84.79,
+departamento,Cauca,5120,1400000,1263817,0.903,46.18,71.04,cobertura fuera de 75-85%
+departamento,Cesar,4573,1300000,1286768,0.99,32.04,78.7,
+departamento,Chocó,3797,1400000,1274605,0.91,31.81,79.54,
+departamento,Córdoba,4947,1300000,1198127,0.922,35.73,77.26,
+departamento,Cundinamarca,3982,1405000,1364468,0.971,41.49,77.93,
+departamento,Guainía,437,1428000,1497852,1.049,21.23,89.93,cobertura fuera de 75-85%
+departamento,Guaviare,999,1400000,1203233,0.859,61.99,66.97,cobertura fuera de 75-85%
+departamento,Huila,4825,1423500,1459909,1.026,27.63,83.54,
+departamento,La Guajira,3537,1400000,1354502,0.968,34.78,76.99,
+departamento,Magdalena,5086,1400000,1346128,0.962,28.8,82.05,
+departamento,Meta,6870,1423000,1359475,0.955,39.74,77,
+departamento,Nariño,7719,1300000,1164090,0.895,44.46,73.2,cobertura fuera de 75-85%
+departamento,Norte de Santander,4104,1423500,1412371,0.992,24.61,85.5,cobertura fuera de 75-85%
+departamento,Putumayo,354,2500000,2339433,0.936,17.16,92.94,cobertura fuera de 75-85%
+departamento,Quindío,6254,1423500,1410129,0.991,25.43,86.28,cobertura fuera de 75-85%
+departamento,Risaralda,9182,1423500,1451825,1.02,26.44,84.96,
+departamento,San Andrés,2566,1500000,1577820,1.052,18.58,90.96,cobertura fuera de 75-85%
+departamento,Santander,8733,1423500,1438877,1.011,31.09,81.15,
+departamento,Sucre,4768,1300000,1153759,0.888,39.01,73.99,cobertura fuera de 75-85%
+departamento,Tolima,4965,1400000,1356747,0.969,34.81,80.38,
+departamento,Valle del Cauca,10255,1423500,1389046,0.976,38.65,77.73,
+departamento,Vaupés,746,2100000,2142881,1.02,29.1,81.23,
+departamento,Vichada,615,1500000,1422772,0.949,32.96,79.84,
+zona,Cabecera,151614,1423500,1426966,1.002,33.68,80.29,
+zona,Resto,10848,1300000,1201345,0.924,41.42,75.55,

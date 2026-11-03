@@ -1,0 +1,9 @@
+streamlit>=1.50
+pandas
+numpy
+pyarrow
+plotly
+lightgbm>=4.0,<5
+pypdf
+pymupdf
+python-docx
