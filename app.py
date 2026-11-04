@@ -37,4 +37,3 @@ else:
     C.barra_superior(activa)
     actual.run()
     C.pie()
-    C.boton_asistente()
