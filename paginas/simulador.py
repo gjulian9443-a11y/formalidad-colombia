@@ -1,5 +1,5 @@
-"""Simula un trabajo: entrada (3 opciones), 14 preguntas, resumen editable, resultado con ¿Y si…?
-y verificador de las 6 garantías. Todo dentro de fragmentos para no recargar la página."""
+"""Simula un trabajo: entrada (2 opciones), 14 preguntas, resumen editable y resultado con ¿Y si…?
+Todo dentro de fragmentos para no recargar la página. (El verificador de las 6 garantías se quitó el 3 nov 2026.)"""
 import streamlit as st
 
 from nucleo import componentes as C
@@ -23,14 +23,14 @@ def listo() -> bool:
 
 # Entrada desde otras páginas (botones de los capítulos, Inicio, portada)
 _ent = ss.pop("simulador_entrada", None)
-if _ent == "verificador":
-    ss["sim_paso"] = "verificador"
-elif _ent:
+if ss["sim_paso"] == "verificador":     # sesiones abiertas con la versión anterior
+    ss["sim_paso"] = "inicio"
+if _ent:
     if _ent in T.SIM_FOCO_NOMBRE:
         ss["sim_foco"] = _ent
     if listo():
         ss["sim_paso"] = "resultado"
-    elif ss["sim_paso"] in ("verificador", "resultado"):
+    elif ss["sim_paso"] == "resultado":
         ss["sim_paso"] = "inicio"
 
 
@@ -70,8 +70,6 @@ def vista_inicio() -> None:
                 if st.button(titulo, key=f"btn_sim_{clave}"):
                     if clave == "asistente":
                         C.dialogo_asistente()
-                    elif clave == "verificador":
-                        ir("verificador")
                     else:
                         ir("preguntas")
     st.html(f'<div class="nota-ing">{T.SIM_DATOS_AVISO}</div>')
@@ -399,12 +397,6 @@ def vista_resultado() -> None:
 
     y_si(resp, pf, pi)
 
-    # 6 garantías + verificador
-    with st.container(key="card_res_gar"):
-        st.html(f'<div class="ch"><h3>{T.RES_GAR_TITULO}</h3><p>{T.RES_GAR_SUB}</p></div>' + C.garantias_html(tres_columnas=True))
-        if st.button(T.RES_GAR_BOTON, key="res_ver_gar", icon=":material/fact_check:"):
-            ir("verificador")
-
     # Aviso y ruta humana
     st.html(f'<div class="aviso-res">{T.AVISO_ORIENTATIVO_HTML}</div>' + C.ruta_humana_html())
 
@@ -516,48 +508,8 @@ def y_si(resp: dict, pf: dict, pi: dict) -> None:
                     f'<p>{texto}</p><small class="ia-pie">{IA.pie_explicacion(origen)}</small></div></div>')
 
 
-# ---------------------------------------------------------------------------
-# 6. Verificador de las 6 garantías (sin modelo)
-# ---------------------------------------------------------------------------
-def vista_verificador() -> None:
-    with st.container(key="card_ver"):
-        st.html(f'<div class="ch"><h3>{T.VER_TITULO}</h3><p>{T.VER_SUB}</p></div>')
-        respuestas = {}
-        for k, titulo, _ in T.GARANTIAS:
-            with st.container(key=f"ver_fila_{k}", horizontal=True, vertical_alignment="center"):
-                st.html(f'<div class="verq"><span class="ic">{C.icono(k)}</span><span><b>{titulo}</b>'
-                        f'<small>{T.VER_PREGUNTAS[k]}</small></span></div>')
-                respuestas[k] = st.segmented_control(titulo, T.VER_OPCIONES, key=f"ver_{k}", label_visibility="collapsed")
-        nombres = {k: t for k, t, _ in T.GARANTIAS}
-        hechas = [k for k, r in respuestas.items() if r]
-        if len(hechas) < 6:
-            st.html(f'<div class="nota-ing">{T.VER_FALTAN.format(n=len(hechas))}</div>')
-        else:
-            no = [nombres[k] for k, r in respuestas.items() if r == "No"]
-            nose = [nombres[k] for k, r in respuestas.items() if r == "No sé"]
-            baja = lambda x: x if x.isupper() else x.lower()
-            lista = lambda xs: ", ".join(map(baja, xs[:-1])) + (" y " if len(xs) > 1 else "") + baja(xs[-1])
-            if no:
-                (t, d), cls = T.VER_NO_FORMAL, "nf"
-                d = d.format(lista=lista(no))
-                if nose:
-                    d += " " + T.VER_NO_SE[1].format(lista=lista(nose))
-            elif nose:
-                (t, d), cls = T.VER_NO_SE, "ns"
-                d = d.format(lista=lista(nose))
-            else:
-                (t, d), cls = T.VER_FORMAL, "fp"
-            st.html(f'<div class="ver-res {cls}"><b>{t}</b><span>{d}</span></div>')
-        with st.container(key="sim_nav", horizontal=True):
-            if st.button(T.VER_VOLVER, key="ver_volver"):
-                ir("resultado" if listo() else "inicio")
-            if st.button(T.VER_SIMULAR, key="ver_simular", type="primary"):
-                ir("resultado" if listo() else "preguntas")
-    st.html(C.ruta_humana_html())
-
-
 VISTAS = {"inicio": vista_inicio, "preguntas": vista_preguntas, "resumen": vista_resumen,
-          "resultado": vista_resultado, "verificador": vista_verificador}
+          "resultado": vista_resultado}
 
 
 @st.fragment

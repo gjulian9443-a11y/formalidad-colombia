@@ -1,5 +1,9 @@
 """Portada: primera pantalla oscura (mapa, título, frases, cifras, 4 puertas) y,
 al bajar, el relato de los 7 capítulos con su cierre."""
+import base64
+import json
+import re
+
 import streamlit as st
 
 from nucleo import componentes as C
@@ -26,8 +30,28 @@ def ir(destino: str, preset: str | None = None) -> None:
     st.switch_page(PAGINAS[destino])
 
 
-st.html(f"<style>{_css()}\n:root{{--mapa:url('{C.svg_data_uri('mapa_colombia_oscuro.svg')}')}}</style>"
-        '<div class="cv-bg"></div>')
+# Fondos: mapa de Colombia arriba y, al bajar por los capítulos, mapas con un departamento destacado
+# (concepto de la portada anterior). El JS del índice enciende el fondo que corresponde a cada capítulo.
+FONDOS = ["mapa_colombia_oscuro.svg", "mapa_bogota.svg", "mapa_medellin.svg", "mapa_cartagena.svg"]
+# Capítulo → fondo (0 Colombia, 1 Bogotá, 2 Antioquia, 3 Bolívar). El 02 nombra a Bogotá como el más formal.
+FONDO_CAP = {"01": 0, "02": 1, "03": 2, "04": 3, "05": 1, "06": 2, "07": 3}
+
+
+@st.cache_resource(show_spinner=False)
+def _fondo_uri(nombre: str) -> str:
+    """Mapa como data URI. A los de departamento se les quitan la etiqueta y su línea guía
+    (quedan el departamento resaltado y el punto naranja) para que no choquen con el texto."""
+    svg = (D.RAIZ / "assets" / nombre).read_text(encoding="utf-8")
+    if nombre != FONDOS[0]:
+        svg = re.sub(r"<text[^>]*>.*?</text>", "", svg)
+        svg = re.sub(r'<path d="M[\d.]+ [\d.]+l34 -34h120"[^>]*/>', "", svg)
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode()
+
+
+_vars = "".join(f"--fondo{i}:url('{_fondo_uri(f)}');" for i, f in enumerate(FONDOS))
+st.html(f"<style>{_css()}\n:root{{{_vars}}}</style>"
+        + '<div class="cv-bg base"></div>'
+        + "".join(f'<div class="cv-bg b{i}{" on" if i == 0 else ""}"></div>' for i in range(len(FONDOS))))
 
 # ---------------------------------------------------------------------------
 # Primera pantalla
@@ -57,8 +81,8 @@ with st.container(key="cv_top"):
 indice = "".join(f'<a data-cap="{c["num"]}">{c["num"]}</a>' for c in T.CAPITULOS)
 st.html(
     f'<nav class="idx" id="fc-idx">{indice}</nav>'
-    """<script>
-(function(){
+    "<script>(function(){const FONDO = " + json.dumps(FONDO_CAP) + ";"
+    """
   const doc = window.parent && window.parent.document ? window.parent.document : document;
   const idx = doc.getElementById('fc-idx') || document.getElementById('fc-idx');
   if (!idx) return;
@@ -73,6 +97,9 @@ st.html(
     const visible = rel && rel.getBoundingClientRect().top < h * .6 && rel.getBoundingClientRect().bottom > h * .5;
     idx.classList.toggle('on', !!visible && !!activo);
     idx.querySelectorAll('a').forEach(a => a.classList.toggle('on', !!activo && activo.classList.contains('st-key-cap_' + a.dataset.cap)));
+    // Fondo: mapa del capítulo activo; mapa de Colombia arriba y en el cierre
+    const n = activo && visible ? (FONDO[[...activo.classList].find(c => c.startsWith('st-key-cap_')).slice(11)] || 0) : 0;
+    doc.querySelectorAll('.cv-bg').forEach(b => b.classList.toggle('on', b.classList.contains('b' + n)));
   };
   const sc = doc.querySelector('[data-testid="stMain"]') || window;
   sc.addEventListener('scroll', marcar, {passive:true}); window.addEventListener('scroll', marcar, {passive:true});
