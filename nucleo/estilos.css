@@ -12,7 +12,7 @@
 html, body, .stApp, [data-testid="stAppViewContainer"]{font-family:var(--fb);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
 .stApp h1,.stApp h2,.stApp h3,.stApp h4{font-family:var(--fd);color:var(--ink);letter-spacing:-.01em}
 [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer{display:none !important}
-[data-testid="stMainBlockContainer"]{padding:20px 32px 40px !important;max-width:1400px}
+[data-testid="stMainBlockContainer"]{padding:20px 32px 40px !important;max-width:1400px;margin-inline:auto}
 [data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"]{display:none !important}
 img.i{width:18px;height:18px;flex:none;display:block}
 
@@ -35,9 +35,23 @@ section[data-testid="stSidebar"] [data-testid="stElementContainer"]{width:100% !
 [class*="st-key-nav_activo"] [data-testid="stPageLink-NavLink"] p,
 [class*="st-key-nav_activo"] [data-testid="stPageLink-NavLink"] span[data-testid="stIconMaterial"]{color:var(--petrol) !important;font-weight:600 !important}
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:2px}
-.st-key-caja_ia{margin-top:24px;background:var(--field);border-radius:14px;padding:14px}
-.st-key-caja_ia b{display:block;font-size:13.5px;margin-bottom:4px;color:var(--ink)}
-.st-key-caja_ia .fc-ia-txt{display:block;margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45}
+/* Caja del asistente: robot grande + texto + botón (antes el robot era un botón flotante) */
+.st-key-caja_ia{position:relative;margin-top:24px;background:linear-gradient(160deg,var(--deep),var(--petrol));border-radius:16px;padding:16px;
+  box-shadow:0 8px 22px #0B1D2730;transition:transform .2s,box-shadow .2s}
+.st-key-caja_ia:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0B1D2745}
+.fc-ia-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.fc-ia-top .av{width:50px;height:50px;border-radius:50%;background:var(--robot) center/cover no-repeat;flex:none;
+  box-shadow:0 0 0 3px #ffffff22;animation:ia-flota 4s ease-in-out infinite}
+@keyframes ia-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.fc-ia-top .av{animation:none}}
+.st-key-caja_ia b{display:block;font-family:var(--fd);font-size:16px;color:#fff}
+.st-key-caja_ia small{display:block;font-size:11.5px;color:var(--mint);letter-spacing:.02em}
+.st-key-caja_ia .fc-ia-txt{display:block;margin:0 0 12px;font-size:12.5px;color:#D7E6E9;line-height:1.45}
+.st-key-caja_ia .stButton > button{background:var(--acc) !important;border-color:var(--acc) !important;color:#fff !important}
+.st-key-caja_ia .stButton > button:hover{background:var(--accT) !important;border-color:var(--accT) !important}
+/* Toda la caja es clicable: el botón se extiende (invisible) sobre ella, menos el botón visible que queda abajo */
+.st-key-caja_ia [data-testid="stElementContainer"]:has(.stButton){position:static !important}
+.st-key-caja_ia .stButton > button:after{content:"";position:absolute;inset:0;border-radius:16px}
 
 /* ============ Botones ============ */
 .stButton > button, .stDownloadButton > button, .stLinkButton > a{border-radius:10px;font-weight:600;font-family:var(--fb)}
@@ -90,12 +104,6 @@ section[data-testid="stSidebar"] [data-testid="stElementContainer"]{width:100% !
 .fc-pie a{color:var(--petrol);font-weight:500}
 .fc-pie .tenue{color:var(--soft);font-size:11.5px}
 
-/* ============ Botón flotante del asistente ============ */
-.st-key-fab{position:fixed !important;right:22px;bottom:20px;z-index:1000;width:58px !important}
-.st-key-fab button{width:58px;height:58px;min-height:58px;border-radius:50% !important;border:none !important;padding:0;
-  background:var(--robot) center/cover no-repeat !important;box-shadow:0 6px 20px #0B1D2740}
-.st-key-fab button:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0B1D2755}
-.st-key-fab button p{display:none}
 
 /* Diálogo del asistente */
 [data-testid="stDialog"] [role="dialog"]{background:#fff}
@@ -118,6 +126,9 @@ section[data-testid="stSidebar"] [data-testid="stElementContainer"]{width:100% !
   .st-key-nav_movil [data-testid="stPageLink-NavLink"] p{font-size:13px;font-weight:500;color:#3D4D54;white-space:nowrap}
   .st-key-nav_movil .fc-logo{padding:0 6px 0 2px}
   .st-key-nav_movil .fc-logo span{display:none}
+  .st-key-ia_movil button{min-height:0 !important;padding:6px 12px !important;border-radius:10px !important;border:none !important;
+     background:var(--petrol) !important;white-space:nowrap}
+  .st-key-ia_movil button p, .st-key-ia_movil button span{color:#fff !important;font-size:13px;font-weight:600}
   .st-key-barra_superior [data-testid="stHorizontalBlock"]{flex-direction:column;gap:10px}
   .st-key-top_der{flex-direction:row !important;justify-content:flex-start !important;flex-wrap:wrap !important}
   .st-key-barra_superior [data-testid="stColumn"]{width:100% !important;flex:1 1 100% !important}

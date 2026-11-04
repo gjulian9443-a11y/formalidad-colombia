@@ -163,19 +163,42 @@ def piruleta(etiquetas: list[str], valores: list[float], oscuro: bool = False, r
 # ---------------------------------------------------------------------------
 # Treemap de sectores
 # ---------------------------------------------------------------------------
-def treemap_sectores(sectores: list[dict], oscuro: bool = False, alto: int = 420) -> go.Figure:
+def treemap_sectores(sectores: list[dict], oscuro: bool = False, alto: int = 420, umbral: float = 5.0) -> go.Figure:
+    """Sectores con al menos `umbral` % del empleo como cuadros propios; el resto, dentro de «Otros sectores».
+    Al tocar «Otros sectores» se hace zoom (los cuadros pequeños se vuelven legibles); la barra de arriba regresa."""
     vis = [s for s in sectores if D.visible(s) and s["participacion"] is not None]
-    nombres = [T.SECTOR_CORTO.get(s["codigo"], s["nombre"]) for s in vis]
+    grandes = [s for s in vis if s["participacion"] >= umbral]
+    chicos = [s for s in vis if s["participacion"] < umbral]
+    nombre = lambda s: T.SECTOR_CORTO.get(s["codigo"], s["nombre"])
     escala = [[0, NO_FORMAL], [1, FORMAL]] if not oscuro else [[0, NO_FORMAL], [1, "#17495A"]]
+
+    # Raíz explícita: con maxdepth=2 se ven los sectores grandes y «Otros» cerrado; al entrar a «Otros» se ven sus sectores.
+    total = sum(s["participacion"] for s in vis)
+    ids, labels, parents, values = ["todos"], [T.TREEMAP_TODOS], [""], [total]
+    colores = [sum(s["participacion"] * s["pct_formal_pleno"] for s in vis) / total]
+    datos = [[D.pct(total, 1), D.pct(colores[0]), ""]]
+    for s in grandes + chicos:
+        ids.append(s["codigo"]); labels.append(nombre(s)); parents.append("otros" if s in chicos else "todos")
+        values.append(s["participacion"]); colores.append(s["pct_formal_pleno"])
+        datos.append([D.pct(s["participacion"], 1), D.pct(s["pct_formal_pleno"]), ""])
+    if chicos:
+        part = sum(s["participacion"] for s in chicos)
+        formal = sum(s["participacion"] * s["pct_formal_pleno"] for s in chicos) / part
+        ids.append("otros"); labels.append(T.TREEMAP_OTROS.format(n=len(chicos))); parents.append("todos")
+        values.append(part); colores.append(formal)
+        datos.append([D.pct(part, 1), D.pct(formal), T.TREEMAP_ZOOM])
+
     fig = go.Figure(go.Treemap(
-        labels=nombres, parents=[""] * len(vis), values=[s["participacion"] for s in vis],
-        marker=dict(colors=[s["pct_formal_pleno"] for s in vis], colorscale=escala, cmin=10, cmax=90,
-                    line=dict(width=2, color=PROFUNDO if oscuro else "#FFFFFF"), pad=dict(t=2, l=2, r=2, b=2)),
-        customdata=[[D.pct(s["participacion"], 1), D.pct(s["pct_formal_pleno"])] for s in vis],
-        texttemplate="<b>%{label}</b><br>%{customdata[0]} % del empleo · %{customdata[1]} % formal",
+        ids=ids, labels=labels, parents=parents, values=values, branchvalues="total", maxdepth=2,
+        marker=dict(colors=colores, colorscale=escala, cmin=10, cmax=90,
+                    line=dict(width=2, color=PROFUNDO if oscuro else "#FFFFFF"), pad=dict(t=26, l=3, r=3, b=3)),
+        customdata=datos,
+        texttemplate=["<b>%{label}</b>"] + ["<b>%{label}</b><br>%{customdata[0]} % del empleo · %{customdata[1]} % formal"
+                                            "<br><i>%{customdata[2]}</i>"] * (len(ids) - 1),
         hovertemplate="<b>%{label}</b><br>%{customdata[0]} % del empleo<br>%{customdata[1]} % formal pleno<extra></extra>",
-        textfont=dict(family=FUENTE, size=12, color="#FFFFFF"), tiling=dict(pad=2), branchvalues="total",
-        sort=True,
+        textfont=dict(family=FUENTE, size=13, color="#FFFFFF"), tiling=dict(pad=2), sort=True,
+        pathbar=dict(visible=True, side="top", thickness=24, textfont=dict(family=FUENTE, size=12)),
+        root=dict(color=PROFUNDO if oscuro else "#FFFFFF"),
     ))
     return _base(fig, oscuro, alto, dict(l=0, r=0, t=0, b=0))
 

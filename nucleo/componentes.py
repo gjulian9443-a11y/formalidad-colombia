@@ -120,8 +120,10 @@ def barra_lateral(paginas: dict, activa: str) -> None:
         st.html(f'<div class="fc-sec">{T.SECCION_INFO}</div>')
         for c in T.PAGINAS_INFO:
             _enlace(paginas[c], c, activa, "")
+        # Asistente: el robot (antes botón flotante) vive aquí, junto con el botón; toda la caja abre el asistente
         with st.container(key="caja_ia"):
-            st.html(f'<b>{T.ASISTENTE_NOMBRE}</b><span class="fc-ia-txt">{T.ASISTENTE_CAJA_TEXTO}</span>')
+            st.html(f'<div class="fc-ia-top"><span class="av"></span><span><b>{T.ASISTENTE_NOMBRE}</b>'
+                    f'<small>{T.ASISTENTE_ETIQUETA}</small></span></div><span class="fc-ia-txt">{T.ASISTENTE_CAJA_TEXTO}</span>')
             if st.button(T.ASISTENTE_BOTON, key="ia_lateral", type="primary", width="stretch"):
                 dialogo_asistente()
 
@@ -132,6 +134,9 @@ def barra_movil(paginas: dict, activa: str) -> None:
         with st.container(key="logo_m"):
             st.html(f'<div class="fc-logo"><b>{icono("marca", "#FFFFFF")}</b></div>')
             st.page_link(paginas["portada"], label=T.MARCA_VOLVER)
+        # Único acceso al asistente en celular (en computador está en la barra lateral); va al inicio para que se vea sin deslizar
+        if st.button(T.ASISTENTE_NOMBRE, key="ia_movil", icon=":material/smart_toy:"):
+            dialogo_asistente()
         st.page_link(paginas["portada"], label=T.MARCA_PORTADA_CORTO, icon=":material/home:")
         for c in T.PAGINAS_EXPLORAR + T.PAGINAS_INFO:
             _enlace(paginas[c], c, activa, "_m")
@@ -181,12 +186,6 @@ def pie() -> None:
 def dialogo_asistente() -> None:
     from nucleo import asistente   # import tardío: carga el modelo y la IA solo cuando se abre el panel
     asistente.panel()
-
-
-def boton_asistente() -> None:
-    with st.container(key="fab"):
-        if st.button(T.ASISTENTE_BOTON, key="btn_fab"):
-            dialogo_asistente()
 
 
 def en_construccion(fase: int, que: str) -> None:

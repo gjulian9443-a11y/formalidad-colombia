@@ -108,6 +108,10 @@ PIE_TESIS = "Tesis de Maestría en Analítica y Gerencia de Datos · Universidad
 ASISTENTE_NOMBRE = "Asistente"
 ASISTENTE_CAJA_TEXTO = "Sube tu hoja de vida o conversa, y el asistente llena el simulador por ti."
 ASISTENTE_BOTON = "Abrir asistente"
+TREEMAP_OTROS = "Otros {n} sectores"
+TREEMAP_ZOOM = "Toca para ver el detalle"
+TREEMAP_TODOS = "Todos los sectores"
+ASISTENTE_ETIQUETA = "Con IA"
 ASISTENTE_ALCANCE = "Solo explica los datos de esta página. No da recomendaciones."
 ASISTENTE_FUERA_DE_SERVICIO = "El asistente está fuera de servicio en este momento."
 
@@ -190,8 +194,8 @@ CAPITULOS = [
         ),
         "grafica": "Dona y % que tiene cada garantía",
         "fuente": "{geih}",
-        "boton": "Revisar las 6 garantías de un trabajo",
-        "destino": "verificador",
+        "boton": "Simular un trabajo",
+        "destino": None,
     },
     {
         "num": "02",
@@ -217,7 +221,7 @@ CAPITULOS = [
             "{T_pct} %. La administración pública ({O_pct} %) y el sector financiero ({K_pct} %) son muy "
             "formales pero emplean menos."
         ),
-        "grafica": "Tamaño = % del empleo · color = % formal pleno",
+        "grafica": "Tamaño = % del empleo · color = % formal pleno · toca «Otros sectores» para ampliar y el título de arriba para volver",
         "fuente": "{geih}",
         "boton": "¿Y si fuera en otro sector?",
         "destino": "sector_economico_seccion",
@@ -377,10 +381,8 @@ SIM_ENTRADAS = [
      "En unos 3 minutos conoces la probabilidad de que sea formal pleno y cuánto suele pagar.", "simulador"),
     ("asistente", "Deja que el asistente las responda por ti",
      "Sube tu hoja de vida o conversa con él, y llegas al mismo resultado.", "hoja"),
-    ("verificador", "Revisa si un trabajo tiene las 6 garantías",
-     "El que tienes o una oferta: seis preguntas de sí o no, en un minuto. No usa el modelo.", "arl"),
 ]
-SIM_ENTRADA_CTA = {"preguntas": "Empezar", "asistente": "Abrir el asistente", "verificador": "Revisar un trabajo"}
+SIM_ENTRADA_CTA = {"preguntas": "Empezar", "asistente": "Abrir el asistente"}
 SIM_EMPEZAR = "Empezar"
 SIM_FOCO_NOMBRE = {
     "departamento": "el departamento", "sector_economico_seccion": "el sector", "nivel_educativo": "el nivel de estudios",
@@ -612,9 +614,6 @@ RES_BRECHA_SEXO = ("En la encuesta, {grupo} con un perfil parecido ganan cerca d
                    "Es una brecha observada en el mercado laboral, no algo que dependa de ti.")
 RES_BRECHA_GRUPO = {"Femenino": "las mujeres", "Masculino": "los hombres"}
 RES_NOTA_MUJERES = "Para las mujeres, la estimación del ingreso tiende a quedarse corta: en promedio queda cerca de 5 % por debajo de lo real."
-RES_GAR_TITULO = "Las 6 garantías de un trabajo formal pleno"
-RES_GAR_SUB = "¿Quieres saber si un trabajo las tiene, el que tienes o una oferta? Revísalo en un minuto."
-RES_GAR_BOTON = "Revisar un trabajo"
 
 # ¿Y si…?
 YS_TITULO = "¿Y si…?"
