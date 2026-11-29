@@ -361,7 +361,7 @@ def vista_resultado() -> None:
                 if ref_med:
                     notas += f'<div class="note c">{T.RES_ING_REF.format(dep=dep, med=D.millones(ref_med))}</div>'
                 if M.menos_preciso(resp):
-                    notas += f'<div class="warn sm">{T.RES_MENOS_PRECISO}</div>'
+                    notas += f'<div class="warn sm">{T.RES_MENOS_PRECISO_MENOR if float(resp.get("edad", 30)) <= 17 else T.RES_MENOS_PRECISO}</div>'
                 notas += f'<div class="nota-ing">{D.notas()["nota_ingresos"]}</div>'
                 st.html(notas)
 
