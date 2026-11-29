@@ -170,6 +170,8 @@ def mensaje(item: dict, resp: dict) -> str:
         return T.VAL["E0"].format(var=T.SIM_ETIQUETA.get(vs[0], vs[0]).lower())
     if r == "E1":
         return T.VAL["E1"].format(min=int(cfg["edad"]["min"]), max=int(cfg["edad"]["max"]))
+    if r == "A2" and float(resp.get("edad", 30)) <= 17:
+        return T.VAL_A2_MENOR
     if r in ("E2", "A2"):
         return T.VAL[r].format(nivel=texto_opcion("nivel_educativo", resp.get("nivel_educativo")).lower(),
                                edad=int(float(resp.get("edad", 0))))

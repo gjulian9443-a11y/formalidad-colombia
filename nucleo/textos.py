@@ -512,6 +512,9 @@ RES_ING_SUB = "Ingreso típico (mediana) de personas parecidas"
 RES_ING_PILL = "8 de cada 10 ganan entre {p10} y {p90}"
 RES_ING_REF = "La marca oscura es la mediana de {dep} en 2025: {med}."
 RES_MENOS_PRECISO = "En perfiles como este el rango es menos preciso."
+RES_MENOS_PRECISO_MENOR = ("Para menores de 18 el resultado y el rango son menos precisos: hay pocos empleados de esa edad "
+                           "en la encuesta y sus situaciones son muy distintas.")
+VAL_A2_MENOR = "Hay muy pocos empleados de tu edad en la encuesta: el resultado es menos preciso."
 RES_EXPLICA_TITULO = "Qué dice este resultado"
 RES_EXPLICA = [
     "Un trabajo con estas características tiene <b>{prob} %</b> de probabilidad de ser {t}.",
