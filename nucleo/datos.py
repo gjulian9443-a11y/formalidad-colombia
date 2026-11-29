@@ -89,11 +89,13 @@ def cop(x: float | None) -> str:
 
 
 def millones(x: float | None, dec: int | None = None, corto: bool = False) -> str:
-    """$3,3 M ; $1,42 M ; 'alrededor de $5 M' (o '≈ $5 M' en gráficas) para el valor amontonado."""
+    """$3,3 M ; $1,42 M ; $870 mil ; 'alrededor de $5 M' (o '≈ $5 M' en gráficas) para el valor amontonado."""
     if x is None:
         return "—"
     if round(x) == VALOR_AMONTONADO:
         return "≈ $5 M" if corto else "alrededor de $5 M"
+    if abs(x) < 995_000:                      # menos de un millón: «$870 mil» (más claro que «$0,87 M»)
+        return "$" + f"{round(x / 10_000) * 10:,.0f}".replace(",", ".") + " mil"
     m = x / 1_000_000
     if dec is None:
         dec = 1 if abs(m * 10 - round(m * 10)) < 1e-9 else 2
