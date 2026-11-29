@@ -1,12 +1,13 @@
 {
-  "descripcion": "Configuración del simulador de la tesis (LightGBM ingreso + formalidad), reentrenados con el 100% de la base GEIH 2023-2025 de ocupados dependientes. SIN tipo_contrato (31 oct 2026).",
-  "generado": "2026-10-31 17:42:06",
+  "descripcion": "Configuración del simulador de la tesis (LightGBM ingreso + formalidad), versión v4 sin_como (28 nov 2026): sin tipo_contrato, medio de consecución, lugar de trabajo ni minutos de desplazamiento. Formalidad: etiqueta 'garantías del puesto' v4, 100% de la base. Ingreso: ingreso REAL en pesos de dic 2025 (IPC DANE), entrenado con ingresos observados (sin imputados).",
+  "version": "v4_sin_como",
+  "generado": "2026-11-28 20:30:51",
   "lightgbm_r": "4.6.0",
   "n_filas_entrenamiento": 541539,
   "anio_ref": "2025",
   "codificacion": "Categóricas: código = posición 1-based del texto en 'niveles' (igual que data.matrix en R), como número real. Numéricas tal cual. anio se fija en anio_ref.",
-  "variables_formulario": ["edad", "sexo", "estado_civil", "sabe_leer_escribir", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "lugar_trabajo", "medio_consiguio_empleo", "sector_economico_seccion", "oficio_gran_grupo", "minutos_desplazamiento"],
-  "variables_numericas": ["edad", "minutos_desplazamiento"],
+  "variables_formulario": ["edad", "sexo", "estado_civil", "sabe_leer_escribir", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "sector_economico_seccion", "oficio_gran_grupo"],
+  "variables_numericas": "edad",
   "niveles": {
     "sexo": ["Femenino", "Masculino"],
     "estado_civil": ["Casado(a)", "Separado(a) / divorciado(a)", "Soltero(a)", "Unión libre < 2 años", "Unión libre >= 2 años", "Viudo(a)"],
@@ -16,8 +17,6 @@
     "area_titulo_campo_amplio": ["00 PROGRAMAS Y CERTIFICACIONES GENÉRICOS", "01 EDUCACIÓN", "02 ARTES Y HUMANIDADES", "03 CIENCIAS SOCIALES, PERIODISMO E INFORMACIÓN", "04 ADMINISTRACIÓN DE EMPRESAS Y DERECHO", "05 CIENCIAS NATURALES, MATEMÁTICAS Y ESTADÍSTICA", "06 TECNOLOGÍAS DE LA INFORMACIÓN Y LA COMUNICACIÓN (TIC)", "07 INGENIERÍA, INDUSTRIA Y CONSTRUCCIÓN", "08 AGROPECUARIO, SILVICULTURA, PESCA Y VETERINARIA", "09 SALUD Y BIENESTAR", "10 SERVICIOS", "Sin título"],
     "departamento": ["Amazonas", "Antioquia", "Arauca", "Atlántico", "Bogotá D.C.", "Bolívar", "Boyacá", "Caldas", "Caquetá", "Casanare", "Cauca", "Cesar", "Chocó", "Córdoba", "Cundinamarca", "Guainía", "Guaviare", "Huila", "La Guajira", "Magdalena", "Meta", "Nariño", "Norte de Santander", "Putumayo", "Quindío", "Risaralda", "San Andrés", "Santander", "Sucre", "Tolima", "Valle del Cauca", "Vaupés", "Vichada"],
     "zona": ["Cabecera", "Resto"],
-    "lugar_trabajo": ["De puerta en puerta", "En el campo / mar / río", "En kiosco / caseta", "En la calle (ambulante)", "En mina o cantera", "En obra de construcción", "En otras viviendas", "En vehículo", "En vivienda propia", "Local fijo / oficina / fábrica", "Otro"],
-    "medio_consiguio_empleo": ["Agencia / bolsa de empleo / SENA / SPE", "Avisos clasificados", "Convocatoria", "Envió hoja de vida a empresas", "Familiares / amigos / colegas", "Otro"],
     "sector_economico_seccion": ["A - AGRICULTURA, GANADERÍA, CAZA, SILVICULTURA Y PESCA", "B - EXPLOTACIÓN DE MINAS Y CANTERAS", "C - INDUSTRIAS MANUFACTURERAS", "D - SUMINISTRO DE ELECTRICIDAD, GAS, VAPOR Y AIRE ACONDICIONADO", "E - DISTRIBUCIÓN DE AGUA; EVACUACIÓN Y TRATAMIENTO DE AGUAS RESIDUALES, GESTIÓN DE DESECHOS Y ACTIVIDADES DE SANEAMIENTO AMBIENTAL", "F - CONSTRUCCIÓN", "G - COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACIÓN DE VEHÍCULOS AUTOMOTORES Y MOTOCICLETAS", "H - TRANSPORTE Y ALMACENAMIENTO", "I - ALOJAMIENTO Y SERVICIOS DE COMIDA", "J - INFORMACIÓN Y COMUNICACIONES", "K - ACTIVIDADES FINANCIERAS Y DE SEGUROS", "L - ACTIVIDADES INMOBILIARIAS", "M - ACTIVIDADES PROFESIONALES, CIENTÍFICAS Y TÉCNICAS", "N - ACTIVIDADES DE SERVICIOS ADMINISTRATIVOS Y DE APOYO", "O - ADMINISTRACIÓN PÚBLICA Y DEFENSA; PLANES DE SEGURIDAD SOCIAL DE AFILIACIÓN OBLIGATORIA", "P - EDUCACIÓN", "Q - ACTIVIDADES DE ATENCIÓN DE LA SALUD HUMANA Y DE ASISTENCIA SOCIAL", "R - ACTIVIDADES ARTÍSTICAS, DE ENTRETENIMIENTO Y RECREACIÓN", "S - OTRAS ACTIVIDADES DE SERVICIOS", "Sin información", "T - ACTIVIDADES DE LOS HOGARES INDIVIDUALES EN CALIDAD DE EMPLEADORES; ACTIVIDADES NO DIFERENCIADAS DE LOS HOGARES INDIVIDUALES COMO PRODUCTORES DE BIENES Y SERVICIOS PARA USO PROPIO", "U - ACTIVIDADES DE ORGANIZACIONES Y ENTIDADES EXTRATERRITORIALES"],
     "oficio_gran_grupo": ["AGRICULTORES Y TRABAJADORES CALIFICADOS AGROPECUARIOS, FORESTALES Y PESQUEROS", "DIRECTORES Y GERENTES", "FUERZAS MILITARES", "OCUPACIONES ELEMENTALES", "OFICIALES, OPERARIOS, ARTESANOS Y OFICIOS RELACIONADOS", "OPERADORES DE INSTALACIONES Y MÁQUINAS Y ENSAMBLADORES", "PERSONAL DE APOYO ADMINISTRATIVO", "PROFESIONALES, CIENTÍFICOS E INTELECTUALES", "TÉCNICOS Y PROFESIONALES DEL NIVEL MEDIO", "TRABAJADORES DE LOS SERVICIOS Y VENDEDORES DE COMERCIOS Y MERCADOS"],
     "anio": ["2023", "2024", "2025"]
@@ -25,12 +24,12 @@
   "modelos": {
     "ingreso": {
       "archivo": "lgbm_ingreso_full.txt",
-      "x_vars": ["edad", "sexo", "estado_civil", "sabe_leer_escribir", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "lugar_trabajo", "medio_consiguio_empleo", "sector_economico_seccion", "oficio_gran_grupo", "minutos_desplazamiento", "anio"],
-      "cat_vars": ["sexo", "estado_civil", "sabe_leer_escribir", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "lugar_trabajo", "medio_consiguio_empleo", "sector_economico_seccion", "oficio_gran_grupo", "anio"],
-      "nrounds": 321,
+      "x_vars": ["edad", "sexo", "estado_civil", "sabe_leer_escribir", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "sector_economico_seccion", "oficio_gran_grupo", "anio"],
+      "cat_vars": ["sexo", "estado_civil", "sabe_leer_escribir", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "sector_economico_seccion", "oficio_gran_grupo", "anio"],
+      "nrounds": 220,
       "num_leaves": 255,
       "min_data_in_leaf": 50,
-      "target": "log1p(ingreso_laboral_total) | SIN tipo_contrato. Mediana (puntual) = expm1(pred_log).",
+      "target": "log1p(ingreso laboral REAL, pesos dic 2025) | sin_como. Mediana (puntual) = expm1(pred_log).",
       "grupos": {
         "niveles_posgrado": ["Especialización", "Maestría", "Doctorado"],
         "deptos_gran_ciudad": ["Bogotá D.C.", "Antioquia", "Valle del Cauca", "Atlántico"],
@@ -38,40 +37,157 @@
       },
       "intervalo": {
         "nivel": 0.8,
-        "metodo": "p10 = expm1(pred_log + q10_grupo); p90 = expm1(pred_log + q90_grupo); cuantiles de residuos OOF (train 70%)",
+        "metodo": "p10 = expm1(pred_log + q10[grupo, banda_edad]); p90 = expm1(pred_log + q90[grupo, banda_edad]); cuantiles de residuos OOF (train 70%, solo observados); celdas con n < 200 usan el cuantil del grupo",
+        "bandas_edad": {
+          "cortes_superiores": [17, 24, 34, 44, 54, 64],
+          "etiquetas": ["15-17", "18-24", "25-34", "35-44", "45-54", "55-64", "65+"]
+        },
         "cuantiles_por_grupo": {
           "Posgrado gran ciudad": {
-            "q10": -0.61530546192932,
-            "q90": 0.650726995487016
+            "q10": -0.635497986325436,
+            "q90": 0.669198081783253
           },
           "Posgrado resto": {
-            "q10": -0.536451609521955,
-            "q90": 0.526952031295739
+            "q10": -0.551288863087331,
+            "q90": 0.537944538167767
           },
           "Sin posgrado": {
-            "q10": -0.423727313455447,
-            "q90": 0.437524193343186
+            "q10": -0.449975308434181,
+            "q90": 0.449340547782653
+          }
+        },
+        "cuantiles_por_grupo_banda": {
+          "Posgrado gran ciudad": {
+            "15-17": {
+              "q10": -0.635497986325436,
+              "q90": 0.669198081783253,
+              "n": 0
+            },
+            "18-24": {
+              "q10": -0.635497986325436,
+              "q90": 0.669198081783253,
+              "n": 81
+            },
+            "25-34": {
+              "q10": -0.592453957266405,
+              "q90": 0.652532554323292,
+              "n": 1670
+            },
+            "35-44": {
+              "q10": -0.63609184009247,
+              "q90": 0.709046247492025,
+              "n": 2396
+            },
+            "45-54": {
+              "q10": -0.646690310243273,
+              "q90": 0.688338215747828,
+              "n": 1550
+            },
+            "55-64": {
+              "q10": -0.675925186810162,
+              "q90": 0.624451138807196,
+              "n": 910
+            },
+            "65+": {
+              "q10": -0.635497986325436,
+              "q90": 0.669198081783253,
+              "n": 182
+            }
+          },
+          "Posgrado resto": {
+            "15-17": {
+              "q10": -0.551288863087331,
+              "q90": 0.537944538167767,
+              "n": 0
+            },
+            "18-24": {
+              "q10": -0.489540503339964,
+              "q90": 0.492025324146249,
+              "n": 237
+            },
+            "25-34": {
+              "q10": -0.553100973824976,
+              "q90": 0.551886311112649,
+              "n": 4242
+            },
+            "35-44": {
+              "q10": -0.571513686058029,
+              "q90": 0.572320660598808,
+              "n": 6972
+            },
+            "45-54": {
+              "q10": -0.553106951005395,
+              "q90": 0.53384672750142,
+              "n": 5589
+            },
+            "55-64": {
+              "q10": -0.521462867599207,
+              "q90": 0.472777395265896,
+              "n": 3914
+            },
+            "65+": {
+              "q10": -0.524992535045144,
+              "q90": 0.509139271346106,
+              "n": 1049
+            }
+          },
+          "Sin posgrado": {
+            "15-17": {
+              "q10": -0.990761460163819,
+              "q90": 0.838756147558663,
+              "n": 2015
+            },
+            "18-24": {
+              "q10": -0.499959717630914,
+              "q90": 0.449292538847047,
+              "n": 48440
+            },
+            "25-34": {
+              "q10": -0.398620378701709,
+              "q90": 0.407680520472402,
+              "n": 102400
+            },
+            "35-44": {
+              "q10": -0.422812235995947,
+              "q90": 0.43185429412586,
+              "n": 86306
+            },
+            "45-54": {
+              "q10": -0.458196685639313,
+              "q90": 0.457235543047725,
+              "n": 60986
+            },
+            "55-64": {
+              "q10": -0.520051068494908,
+              "q90": 0.511854779833806,
+              "n": 36111
+            },
+            "65+": {
+              "q10": -0.705829607872904,
+              "q90": 0.624378496923112,
+              "n": 8672
+            }
           }
         }
       },
       "smearing": {
         "metodo": "Duan sobre residuos OOF en log1p: media = exp(pred_log) * S_grupo - 1",
-        "global": 1.09095916436562,
+        "global": 1.09694241700983,
         "por_grupo": {
-          "Posgrado gran ciudad": 1.17526948305579,
-          "Posgrado resto": 1.11533414462249,
-          "Sin posgrado": 1.08763207646569
+          "Posgrado gran ciudad": 1.17991528019789,
+          "Posgrado resto": 1.12075437706188,
+          "Sin posgrado": 1.09379036492619
         }
       }
     },
     "formalidad": {
       "archivo": "lgbm_formalidad_full.txt",
-      "x_vars": ["edad", "estado_civil", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "lugar_trabajo", "medio_consiguio_empleo", "sector_economico_seccion", "oficio_gran_grupo", "minutos_desplazamiento", "anio"],
-      "cat_vars": ["estado_civil", "asiste_institucion_educ", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "lugar_trabajo", "medio_consiguio_empleo", "sector_economico_seccion", "oficio_gran_grupo", "anio"],
-      "nrounds": 924,
+      "x_vars": ["edad", "estado_civil", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "sector_economico_seccion", "oficio_gran_grupo", "anio"],
+      "cat_vars": ["estado_civil", "nivel_educativo", "area_titulo_campo_amplio", "departamento", "zona", "sector_economico_seccion", "oficio_gran_grupo", "anio"],
+      "nrounds": 616,
       "num_leaves": 63,
       "min_data_in_leaf": 50,
-      "target": "empleo_formal_pleno corregido (pensionado cuenta como cotizante) | SIN tipo_contrato. predict = probabilidad.",
+      "target": "empleo_formal_pleno v4 (garantías del puesto; pensionados evaluados solo en ARL, vacaciones, cesantías y caja) | sin_como. predict = probabilidad.",
       "umbral": 0.5
     }
   },
@@ -80,7 +196,7 @@
       "n_bloqueo": 3,
       "n_raro": 50,
       "n_nivel_raro": 100,
-      "descripcion": "E1 edad fuera de [min,max] | E2 edad < edad_min_plausible del nivel (primera edad con >= n_bloqueo casos) | E3 par con < n_bloqueo casos | E4 minutos fuera de [min,max] -> BLOQUEAN. A2 edad fuera de [p1,p99] del nivel (edad_x_nivel se usa solo para E2) | A3 par con n_bloqueo <= n < n_raro | A4 minutos > p99 | A5 categoría con < n_nivel_raro casos -> ADVIERTEN."
+      "descripcion": "E1 edad fuera de [min,max] | E2 edad < edad_min_plausible del nivel (primera edad con >= n_bloqueo casos) | E3 par con < n_bloqueo casos | -> BLOQUEAN. A2 edad fuera de [p1,p99] del nivel (edad_x_nivel se usa solo para E2) | A3 par con n_bloqueo <= n < n_raro | A5 categoría con < n_nivel_raro casos -> ADVIERTEN."
     },
     "edad": {
       "min": 15,
@@ -244,11 +360,6 @@
         }
       }
     },
-    "minutos_desplazamiento": {
-      "min": 0,
-      "max": 300,
-      "p99": 120
-    },
     "conteo_niveles": {
       "sexo": {
         "Femenino": 265603,
@@ -337,27 +448,6 @@
       "zona": {
         "Cabecera": 505223,
         "Resto": 36316
-      },
-      "lugar_trabajo": {
-        "De puerta en puerta": 8227,
-        "En el campo / mar / río": 13166,
-        "En kiosco / caseta": 1260,
-        "En la calle (ambulante)": 10296,
-        "En mina o cantera": 2247,
-        "En obra de construcción": 19567,
-        "En otras viviendas": 41422,
-        "En vehículo": 26704,
-        "En vivienda propia": 24103,
-        "Local fijo / oficina / fábrica": 393707,
-        "Otro": 840
-      },
-      "medio_consiguio_empleo": {
-        "Agencia / bolsa de empleo / SENA / SPE": 23043,
-        "Avisos clasificados": 5259,
-        "Convocatoria": 47725,
-        "Envió hoja de vida a empresas": 143745,
-        "Familiares / amigos / colegas": 317153,
-        "Otro": 4614
       },
       "sector_economico_seccion": {
         "A - AGRICULTURA, GANADERÍA, CAZA, SILVICULTURA Y PESCA": 13188,
