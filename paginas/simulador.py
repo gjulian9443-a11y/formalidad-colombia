@@ -514,6 +514,8 @@ VISTAS = {"inicio": vista_inicio, "preguntas": vista_preguntas, "resumen": vista
 
 @st.fragment
 def flujo() -> None:
+    ss.setdefault("sim_paso", "inicio")   # un rerun solo del fragmento (sesión reiniciada) no ejecuta el inicio del script
+    ss.setdefault("sim_resp", {})
     VISTAS.get(ss["sim_paso"], vista_inicio)()
 
 
