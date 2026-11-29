@@ -11,9 +11,13 @@ Reglas:
   - Todo % y mediana ponderado por factor_expansion; mediana con percentil_ponderado().
   - Totales poblacionales = promedio mensual (suma de factor_expansion / n.º de meses), nunca la suma de meses.
   - Cada celda lleva n sin ponderar y la marca de muestra: <30 "oculto" (valor = null), 30–99 "pocos", ≥100 "ok".
-  - INGRESOS (decisión 1 nov 2026): las medianas de ingreso usan SOLO 2025, en pesos de 2025
-    (igual que el simulador, anio_ref = 2025), porque 2023-2025 mezcla tres salarios mínimos.
-    Los % de formalidad siguen siendo 2023-2025. La serie anual usa la mediana de cada año (pesos de ese año).
+  - ETIQUETA v4 (28 nov 2026): "garantías del puesto". Salud = contributivo/especial Y cotizante
+    (P6110 != beneficiario); pensión = cotiza o ya es pensionado; los pensionados se evalúan solo con las
+    4 garantías del puesto (ARL, vacaciones, cesantías, caja) y cuentan como que cumplen pensión y salud.
+  - INGRESOS (v4, 28 nov 2026): INGRESO REAL en pesos de dic 2025 (ingreso_laboral_real, deflactado con el IPC
+    del DANE), SOLO ingresos observados (los 7.670 imputados quedan en NaN, igual que el modelo). Las medianas
+    usan SOLO 2025 (igual que el simulador, anio_ref = 2025). Los % de formalidad siguen siendo 2023-2025.
+    La serie anual usa la mediana de cada año, ya en pesos de dic 2025 (comparable entre años).
     Las celdas de ingreso llevan su propio conteo (n_ingreso) y marca (muestra_ingreso).
   - Nada de gráficos. Nombres semánticos en español sin cambiar.
 
@@ -38,7 +42,7 @@ SALIDA_DEFECTO = AQUI / "datos"
 
 W = "factor_expansion"
 TARGET = "empleo_formal_pleno"
-INGRESO = "ingreso_laboral_total"
+INGRESO = "ingreso_laboral_real"
 ANIO_REF = 2025
 ANIO_INGRESO = 2025      # año de las medianas de ingreso (pesos de 2025)
 N_OCULTO = 30
@@ -52,16 +56,16 @@ COLUMNAS = [
     "medio_consiguio_empleo", "lugar_trabajo", "tipo_contrato", "posicion_ocupacional",
     "area_titulo_campo_amplio",
     # target, ingreso y peso
-    TARGET, INGRESO, W,
+    TARGET, INGRESO, "ingreso_imputado", W,
     # las 6 garantías
-    "cotiza_pension", "regimen_salud", "afiliado_arl", "tiene_vacaciones",
+    "cotiza_pension", "regimen_salud", "quien_paga_salud", "afiliado_arl", "tiene_vacaciones",
     "tiene_cesantias", "afiliado_caja_compensacion",
 ]
 
 # Las 6 garantías (textos iguales a la especificación, sección 2)
 GARANTIAS = [
     ("g_pension", "Pensión", "Cotizas para tu pensión (o ya estás pensionado)."),
-    ("g_salud", "Salud contributiva", "EPS por tu trabajo, no por el régimen subsidiado."),
+    ("g_salud", "Salud contributiva", "EPS como cotizante por tu trabajo: no como beneficiario ni en el régimen subsidiado."),
     ("g_arl", "ARL", "Seguro de riesgos laborales."),
     ("g_vacaciones", "Vacaciones pagadas", "Descansas sin dejar de recibir el pago."),
     ("g_cesantias", "Cesantías", "Te las consignan en un fondo cada año."),
@@ -139,6 +143,7 @@ def celda(d, n_meses, total_w=None, con_ingreso=True, con_formal_no_formal=False
 
     if con_ingreso or con_formal_no_formal:
         di = d if anio_ingreso is None else d[d["anio"] == anio_ingreso]
+        di = di[di[INGRESO].notna()]                     # solo ingresos observados
         ni = int(len(di))
         mi = marca_muestra(ni)
         out["anio_ingreso"] = anio_ingreso if anio_ingreso is not None else "año del grupo"
@@ -192,8 +197,10 @@ def cargar(ruta_csv):
     df["medio_agrupado"] = df["medio_consiguio_empleo"].replace(MEDIO_AGRUPADO)
 
     # Indicadores de las 6 garantías (1 = la tiene)
-    df["g_pension"] = df["cotiza_pension"].isin(["Sí", "Ya es pensionado"]).astype("int8")
-    df["g_salud"] = df["regimen_salud"].isin(["Contributivo", "Especial"]).astype("int8")
+    es_pensionado = df["cotiza_pension"] == "Ya es pensionado"
+    salud_cotizante = df["regimen_salud"].isin(["Contributivo", "Especial"]) & (df["quien_paga_salud"] != "Beneficiario (no paga)")
+    df["g_pension"] = (df["cotiza_pension"].isin(["Sí", "Ya es pensionado"])).astype("int8")
+    df["g_salud"] = (salud_cotizante | es_pensionado).astype("int8")      # pensionados: no se les exige cotizar salud
     df["g_arl"] = (df["afiliado_arl"] == "Sí").astype("int8")
     df["g_vacaciones"] = (df["tiene_vacaciones"] == "Sí").astype("int8")
     df["g_cesantias"] = (df["tiene_cesantias"] == "Sí").astype("int8")
@@ -201,8 +208,9 @@ def cargar(ruta_csv):
     claves = [g[0] for g in GARANTIAS]
     df["n_garantias"] = df[claves].sum(axis=1).astype("int8")
 
-    # Control: el target debe ser exactamente las 6 garantías
+    # Control: el target debe ser exactamente las 6 garantías (pensionados: las 4 del puesto, ya contadas como 6)
     reconstruido = (df["n_garantias"] == 6).astype(int)
+    df.loc[df["ingreso_imputado"] == 1, INGRESO] = np.nan          # ingresos imputados: fuera de las medianas
     coincide = float((reconstruido == df[TARGET]).mean())
     if coincide < 1:
         print(f"AVISO: el target coincide con las 6 garantías en {100 * coincide:.3f}% de las filas")
@@ -220,6 +228,7 @@ def guardar_parquet(df, ruta):
     out[TARGET] = out[TARGET].astype("int8")
     out[W] = out[W].astype("float64")
     out[INGRESO] = out[INGRESO].astype("float64")
+    out = out.drop(columns=["ingreso_imputado"])
     out.to_parquet(ruta, index=False)
     return out
 
@@ -389,9 +398,10 @@ def main():
             "regla_muestra": {"oculto": f"n < {N_OCULTO}", "pocos": f"{N_OCULTO} <= n < {N_POCOS}", "ok": f"n >= {N_POCOS}"},
             "unidades": "pct en 0-100; ingresos en COP mensuales (mediana ponderada)",
             "periodo_formalidad": "2023-2025 (36 meses)",
-            "periodo_ingresos": f"{ANIO_INGRESO}, en pesos de {ANIO_INGRESO} (la serie anual usa la mediana de cada año, en pesos de ese año)",
+            "periodo_ingresos": f"{ANIO_INGRESO}, en pesos reales de diciembre de 2025 (IPC del DANE); solo ingresos observados (sin imputados); la serie anual usa la mediana de cada año en esos mismos pesos",
+            "etiqueta": "empleo_formal_pleno v4: garantías del puesto (salud como cotizante; pensionados evaluados en las 4 garantías del puesto)",
             "textos_para_la_pagina": {
-                "nota_ingresos": f"Los ingresos son de {ANIO_INGRESO}, en pesos de {ANIO_INGRESO}: ingreso laboral mensual típico (mediana) de los empleados.",
+                "nota_ingresos": f"Los ingresos son de {ANIO_INGRESO}, en pesos de diciembre de {ANIO_INGRESO}: ingreso laboral mensual típico (mediana) de los empleados que declararon su ingreso.",
                 "nota_comparabilidad": ("Formal pleno no es la cifra oficial de informalidad del DANE ni la meta del CONPES 3918: "
                                         "aquí solo se cuentan empleados y se exigen las 6 garantías; el DANE incluye a los "
                                         "independientes y mira salud y pensión. Por eso las cifras no se pueden comparar."),
@@ -413,7 +423,7 @@ def main():
           f"({(a.salida / 'base_reducida.parquet').stat().st_size / 1e6:.1f} MB)")
     print(f"Portada: {ini['portada']}")
     print(f"Nacional 2023-2025: formal pleno {nac['pct_formal_pleno']}% | no formal {nac['pct_no_formal']}%")
-    print(f"Ingresos {ANIO_INGRESO} (pesos de {ANIO_INGRESO}, n {nac['n_ingreso']:,}): mediana formal ${nac['mediana_ingreso_formal']:,.0f} | "
+    print(f"Ingresos {ANIO_INGRESO} (pesos reales dic 2025, solo observados, n {nac['n_ingreso']:,}): mediana formal ${nac['mediana_ingreso_formal']:,.0f} | "
           f"no formal ${nac['mediana_ingreso_no_formal']:,.0f} | total ${nac['mediana_ingreso']:,.0f}")
     print(f"Empleados representados: {ini['empleados_representados']}")
     print("Serie anual:")
