@@ -160,7 +160,7 @@ def consultar(args: dict) -> dict:
 
     base = {"filtros_aplicados": aplicados or "ninguno (todo el país)",
             "periodo_formalidad": ", ".join(map(str, sorted(dict(filtros).get("anio", ())))) or "2023–2025",
-            "ingresos": "de 2025, en pesos de 2025 (mediana = ingreso típico)",
+            "ingresos": "de 2025, en pesos de diciembre de 2025 (mediana = ingreso típico)",
             "salario_minimo_2025": D.SALARIO_MINIMO_2025}
     if ignorados:
         base["filtros_no_reconocidos"] = ignorados

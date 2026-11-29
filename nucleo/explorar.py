@@ -1,7 +1,7 @@
 """Cálculos en vivo de "Explora los datos" sobre base_reducida.parquet.
 
 Todo ponderado con factor_expansion; la regla de muestra pequeña usa casos sin ponderar.
-Ingresos: sin filtro de año se usa solo 2025 (pesos de 2025); con filtro de año, los años elegidos.
+Ingresos: reales (pesos de dic 2025), solo observados; sin filtro de año se usa solo 2025; con filtro de año, los años elegidos.
 Para que sea rápido se trabaja con arreglos de numpy (códigos de categoría + bincount), no con groupby."""
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import streamlit as st
 from nucleo import datos as D
 from nucleo import textos as T
 
-W, Y, ING = "factor_expansion", "empleo_formal_pleno", "ingreso_laboral_total"
+W, Y, ING = "factor_expansion", "empleo_formal_pleno", "ingreso_laboral_real"
 SECTOR_EXCLUIDO = "Sin información"
 ANIO_INGRESO = 2025
 NUMERICAS = ("anio", "mes")
@@ -92,11 +92,14 @@ def anios_filtro(filtros: tuple) -> list[int]:
 
 
 def idx_ingreso(idx: np.ndarray, filtros: tuple) -> np.ndarray:
+    """Filas con ingreso observado (los imputados van en NaN) del año de referencia o de los años elegidos."""
+    ing = arreglos()["ing"]
     if anios_filtro(filtros):
-        return idx
+        return idx[~np.isnan(ing[idx])]
     codes, etq = arreglos()["cod"]["anio"]
     k = etq.index(ANIO_INGRESO) if ANIO_INGRESO in etq else -1
-    return idx[codes[idx] == k]
+    sel = idx[codes[idx] == k]
+    return sel[~np.isnan(ing[sel])]
 
 
 def nota_ingresos(filtros: tuple) -> str:

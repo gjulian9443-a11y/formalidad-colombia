@@ -234,9 +234,6 @@ def extraer_local(texto: str) -> dict:
         sector = next((s for s in M.opciones("sector_economico_seccion") if s.startswith(sc[0] + " -")), None)
         if sector:
             d["sector_economico_seccion"] = sector
-    if re.search(r"teletrabajo|trabajo remoto|home office|desde casa|trabajo en casa", t):
-        d["lugar_trabajo"] = "En vivienda propia"
-        d["minutos_desplazamiento"] = 0
     return d
 
 
@@ -269,7 +266,7 @@ def extraer(texto: str) -> dict:
         d["area_titulo_campo_amplio"] = T.SIN_TITULO
     validos = {}
     for c, v in d.items():
-        if c in ("edad", "minutos_desplazamiento"):
+        if c == "edad":
             validos[c] = int(v)
         elif v in M.opciones(c) or (c == "area_titulo_campo_amplio" and v == T.SIN_TITULO):
             validos[c] = v

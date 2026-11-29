@@ -1,5 +1,5 @@
-"""Envuelve nucleo/simulador.py (el nuestro: copia sin cambios de Codigo/simulador.py, con los modelos de
-Modelos R/simulador_export_sin_contrato del 31 oct). Carga en caché, opciones con
+"""Envuelve nucleo/simulador.py (v4 sin_como, 28 nov 2026: modelos de
+Modelos R/simulador_export_v4_sin_como; 11 preguntas). Carga en caché, opciones con
 textos para la persona, validación (completa y parcial), predicción con SHAP y referencias 2025."""
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def sim() -> S.Simulador:
 
 
 def variables() -> list[str]:
-    """Las 14 variables en el orden de las preguntas v2 (textos.SIM_PREGUNTAS)."""
+    """Las 11 variables en el orden de las preguntas (textos.SIM_PREGUNTAS)."""
     vf = sim().vars_form
     return [v for v in T.SIM_PREGUNTAS if v in vf] + [v for v in vf if v not in T.SIM_PREGUNTAS]
 
@@ -116,7 +116,7 @@ def necesita_area(nivel: str | None) -> bool:
 
 
 def preguntas_activas(resp: dict) -> list[str]:
-    """Las 14 variables, sin el área del título si el nivel no lo pide."""
+    """Las 11 variables, sin el área del título si el nivel no lo pide."""
     return [v for v in variables() if v != "area_titulo_campo_amplio" or necesita_area(resp.get("nivel_educativo"))]
 
 
@@ -170,11 +170,6 @@ def mensaje(item: dict, resp: dict) -> str:
         return T.VAL["E0"].format(var=T.SIM_ETIQUETA.get(vs[0], vs[0]).lower())
     if r == "E1":
         return T.VAL["E1"].format(min=int(cfg["edad"]["min"]), max=int(cfg["edad"]["max"]))
-    if r == "E4":
-        lm = cfg["minutos_desplazamiento"]
-        return T.VAL["E4"].format(min=int(lm["min"]), max=int(lm["max"]))
-    if r == "A4":
-        return T.VAL["A4"].format(p99=int(cfg["minutos_desplazamiento"]["p99"]))
     if r in ("E2", "A2"):
         return T.VAL[r].format(nivel=texto_opcion("nivel_educativo", resp.get("nivel_educativo")).lower(),
                                edad=int(float(resp.get("edad", 0))))

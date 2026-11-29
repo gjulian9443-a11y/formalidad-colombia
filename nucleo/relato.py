@@ -79,7 +79,7 @@ def _cifras() -> list[dict]:
     c7 = dict(fam_part=D.pct(med["Familiares / amigos / colegas"]["participacion"]),
               fam_pct=D.pct(med["Familiares / amigos / colegas"]["pct_formal_pleno"]),
               age_pct=D.pct(med["Agencia / bolsa de empleo / SENA / SPE"]["pct_formal_pleno"]),
-              conv_pct=D.pct(med["Convocatoria"]["pct_formal_pleno"]), shap=T.SHAP_MEDIO)
+              conv_pct=D.pct(med["Convocatoria"]["pct_formal_pleno"]))
 
     return [{**comunes, **c} for c in (c1, c2, c3, c4, c5, c6, c7)]
 

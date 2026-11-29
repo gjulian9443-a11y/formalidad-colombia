@@ -173,9 +173,8 @@ MEDIO_CORTO = {
     "Avisos clasificados": "Avisos",
 }
 
-# Importancia SHAP del modelo de formalidad (Modelos R/insumos_pagina/importancia_shap.csv)
-SHAP_DEPARTAMENTO = 19
-SHAP_MEDIO = 16
+# Importancia SHAP del modelo de formalidad (Modelos R/insumos_pagina_v4/importancia_shap.csv, v4 sin_como)
+SHAP_DEPARTAMENTO = 25   # 24,66 %: segunda variable del modelo, tras el sector (27,59 %)
 
 FUENTE_GEIH = "Fuente: DANE, GEIH 2023–2025, empleados. Cálculos propios, ponderados."
 FUENTE_BANREP = "Banco de la República, Documento de Trabajo DTSER 332, p. 2–3."
@@ -202,8 +201,8 @@ CAPITULOS = [
         "pregunta": "¿En qué departamento es más común el trabajo formal?",
         "respuesta": "En <b>{mas}</b>, {mas_pct} % de los empleados tiene trabajo {t}; en <b>{menos}</b>, solo {menos_pct} %.",
         "por_que": (
-            "El lugar donde está el trabajo pesa más que casi cualquier otra característica: es la variable "
-            "n.º 1 del modelo, con {shap} % de la importancia. La brecha entre el departamento más formal y "
+            "El lugar pesa más que casi cualquier otra característica: es la variable "
+            "n.º 2 del modelo, después del sector, con {shap} % de la importancia. La brecha entre el departamento más formal y "
             "el menos formal es de <b>{brecha} puntos</b>."
         ),
         "grafica": "% formal pleno por departamento",
@@ -289,13 +288,13 @@ CAPITULOS = [
             "{age_pct} % y {conv_pct} %."
         ),
         "por_que": (
-            "El camino por el que se llega a un trabajo dice mucho de sus condiciones: es la variable n.º 2 "
-            "del modelo, con {shap} % de la importancia. Es una asociación, no una causa."
+            "El camino por el que se llega a un trabajo dice mucho de sus condiciones, pero es una asociación, "
+            "no una causa. El simulador no usa esta variable: solo se conoce cuando el trabajo ya se consiguió."
         ),
         "grafica": "Cómo consiguieron el trabajo y % formal pleno por camino",
         "fuente": "{geih}",
-        "boton": "¿Y si llegara por otro camino?",
-        "destino": "medio_consiguio_empleo",
+        "boton": "Simular un trabajo",
+        "destino": "simulador",
     },
 ]
 RELATO_POR_QUE = "Por qué importa"
@@ -377,7 +376,7 @@ SIM_INTRO = (
 )
 # (clave, título, texto, ícono)
 SIM_ENTRADAS = [
-    ("preguntas", "Responde 14 preguntas y descubre qué tan formal sería un trabajo así",
+    ("preguntas", "Responde 11 preguntas y descubre qué tan formal sería un trabajo así",
      "En unos 3 minutos conoces la probabilidad de que sea formal pleno y cuánto suele pagar.", "simulador"),
     ("asistente", "Deja que el asistente las responda por ti",
      "Sube tu hoja de vida o conversa con él, y llegas al mismo resultado.", "hoja"),
@@ -386,7 +385,7 @@ SIM_ENTRADA_CTA = {"preguntas": "Empezar", "asistente": "Abrir el asistente"}
 SIM_EMPEZAR = "Empezar"
 SIM_FOCO_NOMBRE = {
     "departamento": "el departamento", "sector_economico_seccion": "el sector", "nivel_educativo": "el nivel de estudios",
-    "zona": "la zona", "medio_consiguio_empleo": "cómo se consigue el trabajo", "oficio_gran_grupo": "el tipo de labor",
+    "zona": "la zona", "oficio_gran_grupo": "el tipo de labor",
 }
 SIM_FOCO_AVISO = "Responde las preguntas y en el resultado podrás comparar qué pasa si cambia <b>{var}</b>."
 SIM_DATOS_AVISO = "No guardamos tus respuestas: se borran al cerrar la página."
@@ -402,13 +401,11 @@ SIM_PREGUNTAS = {
     "nivel_educativo": ("ti", "¿Cuál es el nivel de estudios más alto que terminaste?", ""),
     "area_titulo_campo_amplio": ("ti", "¿En qué área es tu título?",
                                  "Aparece porque tu nivel es normalista o superior."),
-    "departamento": ("trabajo", "¿En qué departamento es el trabajo?", ""),
+    "departamento": ("trabajo", "¿En qué departamento es el trabajo?",
+                     "La encuesta del DANE registra el departamento donde vive la persona: aquí se usa como el del trabajo."),
     "zona": ("trabajo", "¿Es en la cabecera municipal o en zona rural?", "Zona rural: centros poblados o campo."),
     "sector_economico_seccion": ("trabajo", "¿A qué se dedica la empresa o el negocio donde es el trabajo?", ""),
     "oficio_gran_grupo": ("trabajo", "¿Qué tipo de labor harías?", ""),
-    "lugar_trabajo": ("trabajo", "¿Dónde harías el trabajo la mayor parte del tiempo?", ""),
-    "medio_consiguio_empleo": ("trabajo", "¿Por qué medio se consigue (o se conseguiría) este trabajo?", ""),
-    "minutos_desplazamiento": ("trabajo", "¿Cuánto tiempo tardarías en llegar al trabajo?", "Solo ida, en un día normal."),
 }
 # Etiquetas cortas (resumen, factores, ¿Y si…?)
 SIM_ETIQUETA = {
@@ -617,8 +614,9 @@ RES_NOTA_MUJERES = "Para las mujeres, la estimación del ingreso tiende a quedar
 
 # ¿Y si…?
 YS_TITULO = "¿Y si…?"
-YS_SUB = "Cambia una o varias características del trabajo y compara. La edad y el sexo no se cambian."
-YS_VARS = ["departamento", "zona", "sector_economico_seccion", "oficio_gran_grupo", "nivel_educativo", "medio_consiguio_empleo"]
+YS_SUB = ("Cambia una o varias características del trabajo y compara. La edad y el sexo no se cambian. "
+          "Es una comparación entre perfiles observados en la encuesta, no el efecto causal de cambiar una característica.")
+YS_VARS = ["departamento", "zona", "sector_economico_seccion", "oficio_gran_grupo", "nivel_educativo"]
 YS_COMPARAR = "Comparar escenario"
 YS_RESTABLECER = "Restablecer"
 YS_FOCO = "Empieza por aquí"
@@ -699,7 +697,7 @@ EXP_ETIQUETAS = {
                       "Sin contrato escrito": "Sin contrato escrito"},
 }
 EXP_NOTA_INGRESO_ANIOS = ("Los ingresos son de {anios}: ingreso laboral mensual típico (mediana) de los empleados, "
-                          "en pesos de cada año, sin ajustar por inflación.")
+                          "en pesos de diciembre de 2025 (ajustados por inflación con el IPC del DANE), solo de quienes declararon su ingreso.")
 
 EXP_IA_TITULO = "Lo que dice el asistente sobre tu selección"
 EXP_IA_SIN_FILTROS = ("Elige uno o más filtros —por ejemplo, tu departamento— y aquí te explico, con las cifras de la "
@@ -813,7 +811,7 @@ LLENAR_INICIO = "Listo, llenemos el simulador. Te pregunto solo lo que falta. Es
 LLENAR_ENTENDI = "Entendí: <b>{valor}</b>."
 LLENAR_NO_ENTENDI = "No te entendí. Puedes escribir el número de la opción o con tus palabras."
 LLENAR_OPCIONES = "Opciones:"
-LLENAR_LISTO = "Listo, tengo las 14 respuestas. Revísalas antes de ver el resultado."
+LLENAR_LISTO = "Listo, tengo las 11 respuestas. Revísalas antes de ver el resultado."
 LLENAR_REVISAR = "Revisar mis respuestas"
 LLENAR_CANCELADO = "Listo, dejamos el simulador. Tus respuestas hasta aquí quedan guardadas mientras tengas abierta la página."
 LLENAR_SALIR = r"^(cancelar|salir|parar|detener)$"
@@ -829,7 +827,7 @@ HV_AUTORIZO = "Autorizo el uso de mi hoja de vida en estas condiciones"
 HV_SUBIR = "Sube tu hoja de vida (PDF o Word)"
 HV_SOLO_PDF = "Solo PDF o Word: leer una imagen exigiría enviar la hoja de vida completa al asistente."
 HV_NO_LEI = "No pude leer texto en ese archivo (puede ser un PDF escaneado). Prueba con otro PDF o con un Word, o responde las preguntas."
-HV_ENCONTRE = "Encontré {n} de 14 datos. Los marcamos con «HV» para que los revises."
+HV_ENCONTRE = "Encontré {n} de 11 datos. Los marcamos con «HV» para que los revises."
 HV_NADA = "No encontré datos que pueda usar con seguridad. Puedes responder las preguntas directamente."
 HV_FALTAN = "Te preguntaré los que faltan: {lista}."
 HV_REVISAR = "Revisar y completar mis respuestas"
@@ -869,8 +867,8 @@ MET_MUESTRA = [("Menos de 30 casos", "No se muestra la cifra."), ("De 30 a 99 ca
                ("100 casos o más", "Se muestra normal.")]
 MET_MUESTRA_NOTA = "Se cuentan casos sin ponderar. En los ingresos se cuentan solo los casos con ingreso del periodo."
 MET_SALARIO = "El salario mínimo de 2025 fue $1.423.500: muchas medianas son exactamente ese valor."
-MET_MOD_INTRO = ("El simulador usa dos modelos LightGBM (árboles de decisión potenciados) entrenados con las 14 preguntas. "
-                 "No usan el tipo de contrato y fijan el año en 2025. Se evaluaron con el {test_pct} % de los datos que no vieron al "
+MET_MOD_INTRO = ("El simulador usa dos modelos LightGBM (árboles de decisión potenciados) entrenados con las preguntas del simulador (formalidad usa 8 de las 11). "
+                 "No usan el tipo de contrato, ni cómo se consiguió el trabajo, ni el lugar de trabajo, ni el tiempo de desplazamiento, y fijan el año en 2025. Se evaluaron con el {test_pct} % de los datos que no vieron al "
                  "entrenar ({test} casos); para la página se volvieron a entrenar con todos los datos.")
 MET_MOD_FORMAL = "Probabilidad de que el trabajo sea formal pleno"
 MET_MOD_INGRESO = "Ingreso mensual típico"

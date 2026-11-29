@@ -1,11 +1,12 @@
 """
 simulador.py — Simulador de la tesis: ingreso laboral y probabilidad de empleo formal.
 
-Usa los dos LightGBM SIN tipo_contrato exportados por
-"Modelos R/Exportar modelos simulador Sin Contrato.R" (31 oct 2026; reentrenados con
-el 100% de la base GEIH 2023-2025; formulario de 14 preguntas) y el archivo
-simulador_config.json (niveles -> código, cuantiles por grupo, smearing,
-anio_ref, umbral y límites de validación).
+Usa los dos LightGBM v4 sin_como exportados por
+"Modelos R/Exportar modelos simulador v4 sin_como.R" (28 nov 2026): sin tipo_contrato, medio
+de consecución, lugar de trabajo ni minutos de desplazamiento; formulario de 11 preguntas
+(formalidad usa 8; ingreso, 11). Ingreso en pesos reales de dic 2025 con intervalo 80 % por
+grupo educativo x banda de edad. Archivo simulador_config.json (niveles -> código, cuantiles,
+smearing, anio_ref, umbral y límites de validación).
 
 Uso desde el front:
 
@@ -17,11 +18,8 @@ Uso desde el front:
         "nivel_educativo": "Universitaria",
         "area_titulo_campo_amplio": "04 ADMINISTRACIÓN DE EMPRESAS Y DERECHO",
         "departamento": "Bogotá D.C.", "zona": "Cabecera",
-        "lugar_trabajo": "Local fijo / oficina / fábrica",
-        "medio_consiguio_empleo": "Envió hoja de vida a empresas",
         "sector_economico_seccion": "K - ACTIVIDADES FINANCIERAS Y DE SEGUROS",
         "oficio_gran_grupo": "PROFESIONALES, CIENTÍFICOS E INTELECTUALES",
-        "minutos_desplazamiento": 40,
     }
     ingreso = predecir_ingreso(respuestas)        # dict
     formal  = predecir_formalidad(respuestas)     # dict
@@ -64,11 +62,8 @@ ETIQUETAS = {
     "area_titulo_campo_amplio": "Área del título",
     "departamento": "Departamento",
     "zona": "Zona",
-    "lugar_trabajo": "Lugar de trabajo",
-    "medio_consiguio_empleo": "Medio de búsqueda de empleo",
     "sector_economico_seccion": "Sector económico",
     "oficio_gran_grupo": "Oficio",
-    "minutos_desplazamiento": "Tiempo de desplazamiento",
 }
 UMBRAL_EFECTO_INGRESO_PCT = 1.0      # factores con efecto < 1% no se listan
 UMBRAL_EFECTO_FORMAL_PP = 0.5        # factores con efecto < 0.5 pp no se listan
@@ -104,9 +99,9 @@ def _dir_por_defecto() -> Path:
     if env:
         return Path(env)
     aqui = Path(__file__).resolve().parent
-    # Primero la exportación SIN contrato (31 oct 2026); "simulador_export" junto al script es la carpeta de la entrega/repo.
-    for cand in (aqui / "simulador_export", aqui.parent / "Modelos R" / "simulador_export_sin_contrato",
-                 aqui / "Modelos R" / "simulador_export_sin_contrato"):
+    # "simulador_export" junto al script es la carpeta de la entrega/repo; luego la exportación v4 sin_como de R.
+    for cand in (aqui / "simulador_export", aqui.parent / "Modelos R" / "simulador_export_v4_sin_como",
+                 aqui / "Modelos R" / "simulador_export_v4_sin_como"):
         if (cand / "simulador_config.json").exists():
             return cand
     raise FileNotFoundError("No encontré simulador_config.json. Pasa la carpeta del export o define SIMULADOR_EXPORT_DIR.")
@@ -197,9 +192,9 @@ class Simulador:
         """Valida tipos, opciones y coherencia con los datos. modulo: 'ingreso', 'formalidad' o None (formulario completo).
 
         Errores (bloquean): E0 falta/opción inválida | E1 edad fuera de rango | E2 edad menor que la mínima
-        plausible para el nivel educativo | E3 combinación de respuestas casi inexistente | E4 minutos fuera de rango.
+        plausible para el nivel educativo | E3 combinación de respuestas casi inexistente.
         Advertencias: A2 edad atípica para el nivel | A3 combinación poco frecuente |
-        A4 desplazamiento muy largo | A5 opción con muy pocos casos.
+        A5 opción con muy pocos casos.
         """
         variables = self._vars_modulo(modulo)
         canon, errores = self._canonizar(respuestas, variables)
@@ -228,16 +223,6 @@ class Simulador:
                     advertencias.append({"regla": "A2", "variable": "edad",
                                          "mensaje": f"La edad es atípica para el nivel '{nv}' (el 98% está entre "
                                                     f"{lim['p1']:.0f} y {lim['p99']:.0f} años)."})
-
-        # Minutos de desplazamiento
-        if "minutos_desplazamiento" in canon:
-            mi, lm = canon["minutos_desplazamiento"], val["minutos_desplazamiento"]
-            if mi < lm["min"] or mi > lm["max"]:
-                errores.append({"regla": "E4", "variable": "minutos_desplazamiento",
-                                "mensaje": f"Los minutos de desplazamiento deben estar entre {_valor_txt(lm['min'])} y {_valor_txt(lm['max'])}."})
-            if mi > lm["p99"]:
-                advertencias.append({"regla": "A4", "variable": "minutos_desplazamiento",
-                                     "mensaje": f"Un desplazamiento de más de {_valor_txt(lm['p99'])} minutos es muy poco frecuente."})
 
         # Pares de categorías
         for nombre, par in val["pares"].items():
@@ -285,6 +270,15 @@ class Simulador:
             return "Posgrado gran ciudad" if canon["departamento"] in g["deptos_gran_ciudad"] else "Posgrado resto"
         return "Sin posgrado"
 
+    def banda_edad(self, edad: float) -> str:
+        """Banda de edad del intervalo de ingreso (cortes superiores e etiquetas del JSON)."""
+        b = self.cfg_ing["intervalo"]["bandas_edad"]
+        cortes, etiquetas = b["cortes_superiores"], b["etiquetas"]
+        for corte, etq in zip(cortes, etiquetas):
+            if edad <= corte:
+                return etq
+        return etiquetas[-1]
+
     def _preparar(self, respuestas: dict, modulo: str, validar: bool):
         v = self.validar_respuestas(respuestas, modulo)
         if v["errores"] and (validar or any(e["regla"] == "E0" for e in v["errores"])):
@@ -305,7 +299,7 @@ class Simulador:
             else:
                 efecto = 100.0 * (_sigmoide(raw) - _sigmoide(raw - s))   # pp: probabilidad vs. sin este factor
                 relevante = abs(efecto) >= UMBRAL_EFECTO_FORMAL_PP
-            valor = _valor_txt(canon[v]) + (" min" if v == "minutos_desplazamiento" else " años" if v == "edad" else "")
+            valor = _valor_txt(canon[v]) + (" años" if v == "edad" else "")
             lista.append({"variable": v, "etiqueta": ETIQUETAS.get(v, v), "valor": valor,
                           "shap": s, "efecto": efecto, "relevante": relevante})
         suben = sorted([f for f in lista if f["shap"] > 0 and f["relevante"]], key=lambda f: -f["shap"])[:n_factores]
@@ -346,7 +340,8 @@ class Simulador:
         if abs(pred_log - pred_directa) > 1e-8:
             raise RuntimeError("SHAP no suma la predicción (ingreso).")
         g = self.grupo(canon)
-        q = self.cfg_ing["intervalo"]["cuantiles_por_grupo"][g]
+        banda = self.banda_edad(canon["edad"])
+        q = self.cfg_ing["intervalo"]["cuantiles_por_grupo_banda"][g][banda]
         S = self.cfg_ing["smearing"]["por_grupo"][g]
         j_anio = x_vars.index("anio")
         base_log = float(contrib[-1] + contrib[j_anio])          # promedio del modelo + efecto del año de referencia
@@ -357,6 +352,7 @@ class Simulador:
             "ingreso_media": math.exp(pred_log) * S - 1.0,
             "intervalo_80": {"p10": math.expm1(pred_log + q["q10"]), "p90": math.expm1(pred_log + q["q90"])},
             "grupo": g,
+            "banda_edad": banda,
             "pred_log": pred_log,
             "ingreso_base_promedio": math.expm1(base_log),
             **fac,
@@ -476,6 +472,8 @@ def probar(dir_export: str | Path | None = None, tol_rel: float = 1e-6, tol_abs:
         dif_max["rel_pesos"] = max(dif_max["rel_pesos"], abs(r_i["ingreso_mediana"] / float(p["ingreso_mediana_R"]) - 1))
         if r_i["grupo"] != p["grupo"]:
             ok = False; fallas.append(f"{p['id']} grupo: Python {r_i['grupo']} vs R {p['grupo']}")
+        if r_i["banda_edad"] != p["banda_edad"]:
+            ok = False; fallas.append(f"{p['id']} banda de edad: Python {r_i['banda_edad']} vs R {p['banda_edad']}")
 
         # SHAP por variable
         for modelo, shap_r, x_vars in (("shap_ing", shap_ing[p["id"]], sim.cfg_ing["x_vars"]),
