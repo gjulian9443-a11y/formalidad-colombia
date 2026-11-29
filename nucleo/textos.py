@@ -404,7 +404,7 @@ SIM_PREGUNTAS = {
     "departamento": ("trabajo", "¿En qué departamento es el trabajo?",
                      "La encuesta del DANE registra el departamento donde vive la persona: aquí se usa como el del trabajo."),
     "zona": ("trabajo", "¿Es en la cabecera municipal o en zona rural?", "Zona rural: centros poblados o campo."),
-    "sector_economico_seccion": ("trabajo", "¿A qué se dedica la empresa o el negocio donde es el trabajo?", ""),
+    "sector_economico_seccion": ("trabajo", "¿En qué sector estaría el trabajo?", "Es la actividad principal de la empresa o el negocio (comercio, salud, construcción…), no lo que haría la persona."),
     "oficio_gran_grupo": ("trabajo", "¿Qué tipo de labor harías?", ""),
 }
 # Etiquetas cortas (resumen, factores, ¿Y si…?)
@@ -490,10 +490,10 @@ VAL = {
     "E0": "Falta responder: {var}.",
     "E1": "La edad debe estar entre {min} y {max} años.",
     "E2": "Con nivel {nivel} casi no hay personas de {edad} años en la encuesta. Revisa la edad o el nivel de estudios.",
-    "E3": "Casi nadie en la encuesta tiene «{a}» con «{b}». Revisa tus respuestas.",
+    "E3": "Casi nadie en la encuesta combina «{a}» con «{b}». Revisa tus respuestas.",
     "E4": "Los minutos deben estar entre {min} y {max}.",
     "A2": "Tu edad es poco común para el nivel {nivel}: el resultado es menos preciso.",
-    "A3": "Pocas personas en la encuesta tienen «{a}» con «{b}»: el resultado es menos preciso.",
+    "A3": "Pocas personas en la encuesta combinan «{a}» con «{b}»: el resultado es menos preciso.",
     "A4": "Un desplazamiento de más de {p99} minutos es muy poco común: el resultado es menos preciso.",
     "A5": "Pocas personas en la encuesta eligieron «{op}»: el resultado es menos preciso.",
 }

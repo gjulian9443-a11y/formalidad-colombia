@@ -174,7 +174,7 @@ def mensaje(item: dict, resp: dict) -> str:
         return T.VAL[r].format(nivel=texto_opcion("nivel_educativo", resp.get("nivel_educativo")).lower(),
                                edad=int(float(resp.get("edad", 0))))
     if r in ("E3", "A3") and len(vs) == 2:
-        return T.VAL[r].format(a=texto_opcion(vs[0], resp.get(vs[0])), b=texto_opcion(vs[1], resp.get(vs[1])))
+        return T.VAL[r].format(a=frase_factor(vs[0], resp.get(vs[0])), b=frase_factor(vs[1], resp.get(vs[1])))
     if r == "A5":
         return T.VAL["A5"].format(op=texto_opcion(vs[0], resp.get(vs[0])))
     return item.get("mensaje", "")
