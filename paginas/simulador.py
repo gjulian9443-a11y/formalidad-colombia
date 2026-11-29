@@ -1,4 +1,4 @@
-"""Simula un trabajo: entrada (2 opciones), 14 preguntas, resumen editable y resultado con ¿Y si…?
+"""Simula un trabajo: entrada (2 opciones), 11 preguntas, resumen editable y resultado con ¿Y si…?
 Todo dentro de fragmentos para no recargar la página. (El verificador de las 6 garantías se quitó el 3 nov 2026.)"""
 import streamlit as st
 
