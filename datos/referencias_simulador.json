@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generado": "2026-11-01 18:47:13",
+    "generado": "2026-11-29 01:43:04",
     "fuente": "GEIH 2023-2025 (DANE), ocupados dependientes — df_ocupados_carac_2023_2025.csv",
     "filas": 541539,
     "ponderacion": "factor_expansion",
@@ -11,9 +11,10 @@
     },
     "unidades": "pct en 0-100; ingresos en COP mensuales (mediana ponderada)",
     "periodo_formalidad": "2023-2025 (36 meses)",
-    "periodo_ingresos": "2025, en pesos de 2025 (la serie anual usa la mediana de cada año, en pesos de ese año)",
+    "periodo_ingresos": "2025, en pesos reales de diciembre de 2025 (IPC del DANE); solo ingresos observados (sin imputados); la serie anual usa la mediana de cada año en esos mismos pesos",
+    "etiqueta": "empleo_formal_pleno v4: garantías del puesto (salud como cotizante; pensionados evaluados en las 4 garantías del puesto)",
     "textos_para_la_pagina": {
-      "nota_ingresos": "Los ingresos son de 2025, en pesos de 2025: ingreso laboral mensual típico (mediana) de los empleados.",
+      "nota_ingresos": "Los ingresos son de 2025, en pesos de diciembre de 2025: ingreso laboral mensual típico (mediana) de los empleados que declararon su ingreso.",
       "nota_comparabilidad": "Formal pleno no es la cifra oficial de informalidad del DANE ni la meta del CONPES 3918: aquí solo se cuentan empleados y se exigen las 6 garantías; el DANE incluye a los independientes y mira salud y pensión. Por eso las cifras no se pueden comparar.",
       "nota_5_millones": "Muchas personas reportan exactamente $5.000.000; cuando una mediana cae ahí se escribe 'alrededor de $5 millones'."
     }
@@ -23,207 +24,207 @@
   "nacional": {
     "n": 181178,
     "muestra": "ok",
-    "pct_formal_pleno": 61.05,
-    "mediana_ingreso": 1550000.0
+    "pct_formal_pleno": 61.02,
+    "mediana_ingreso": 1576512.0
   },
   "por_departamento": {
     "Amazonas": {
       "n": 751,
       "muestra": "ok",
       "pct_formal_pleno": 58.09,
-      "mediana_ingreso": 2100000.0
+      "mediana_ingreso": 2110952.0
     },
     "Antioquia": {
       "n": 14770,
       "muestra": "ok",
-      "pct_formal_pleno": 63.48,
-      "mediana_ingreso": 1623000.0
+      "pct_formal_pleno": 63.44,
+      "mediana_ingreso": 1651304.0
     },
     "Arauca": {
       "n": 810,
       "muestra": "ok",
       "pct_formal_pleno": 58.01,
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1503951.0
     },
     "Atlántico": {
       "n": 8051,
       "muestra": "ok",
-      "pct_formal_pleno": 64.2,
-      "mediana_ingreso": 1500000.0
+      "pct_formal_pleno": 64.11,
+      "mediana_ingreso": 1536219.0
     },
     "Bogotá D.C.": {
       "n": 8982,
       "muestra": "ok",
-      "pct_formal_pleno": 77.26,
-      "mediana_ingreso": 1800000.0
+      "pct_formal_pleno": 77.21,
+      "mediana_ingreso": 1825536.0
     },
     "Bolívar": {
       "n": 6067,
       "muestra": "ok",
-      "pct_formal_pleno": 70.78,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 70.69,
+      "mediana_ingreso": 1465560.0
     },
     "Boyacá": {
       "n": 7033,
       "muestra": "ok",
-      "pct_formal_pleno": 36.11,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 36.09,
+      "mediana_ingreso": 1448325.0
     },
     "Caldas": {
       "n": 11149,
       "muestra": "ok",
-      "pct_formal_pleno": 61.65,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 61.6,
+      "mediana_ingreso": 1465560.0
     },
     "Caquetá": {
       "n": 5484,
       "muestra": "ok",
       "pct_formal_pleno": 31.66,
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1544320.0
     },
     "Casanare": {
       "n": 1453,
       "muestra": "ok",
       "pct_formal_pleno": 58.35,
-      "mediana_ingreso": 1600000.0
+      "mediana_ingreso": 1608344.0
     },
     "Cauca": {
       "n": 5433,
       "muestra": "ok",
-      "pct_formal_pleno": 42.96,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 42.95,
+      "mediana_ingreso": 1438235.0
     },
     "Cesar": {
       "n": 5392,
       "muestra": "ok",
-      "pct_formal_pleno": 36.9,
-      "mediana_ingreso": 1423000.0
+      "pct_formal_pleno": 36.88,
+      "mediana_ingreso": 1438235.0
     },
     "Chocó": {
       "n": 4084,
       "muestra": "ok",
       "pct_formal_pleno": 13.7,
-      "mediana_ingreso": 1400000.0
+      "mediana_ingreso": 1427249.0
     },
     "Cundinamarca": {
       "n": 4463,
       "muestra": "ok",
-      "pct_formal_pleno": 70.58,
-      "mediana_ingreso": 1500000.0
+      "pct_formal_pleno": 70.55,
+      "mediana_ingreso": 1512716.0
     },
     "Córdoba": {
       "n": 5455,
       "muestra": "ok",
       "pct_formal_pleno": 19.37,
-      "mediana_ingreso": 1300000.0
+      "mediana_ingreso": 1366310.0
     },
     "Guainía": {
       "n": 503,
       "muestra": "ok",
       "pct_formal_pleno": 2.95,
-      "mediana_ingreso": 1600000.0
+      "mediana_ingreso": 1604214.0
     },
     "Guaviare": {
       "n": 1212,
       "muestra": "ok",
       "pct_formal_pleno": 18.34,
-      "mediana_ingreso": 1540000.0
+      "mediana_ingreso": 1576512.0
     },
     "Huila": {
       "n": 5359,
       "muestra": "ok",
       "pct_formal_pleno": 46.68,
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1512716.0
     },
     "La Guajira": {
       "n": 3766,
       "muestra": "ok",
       "pct_formal_pleno": 34.77,
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1435568.0
     },
     "Magdalena": {
       "n": 5790,
       "muestra": "ok",
-      "pct_formal_pleno": 31.37,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 31.32,
+      "mediana_ingreso": 1443695.0
     },
     "Meta": {
       "n": 7581,
       "muestra": "ok",
-      "pct_formal_pleno": 54.85,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 54.83,
+      "mediana_ingreso": 1465560.0
     },
     "Nariño": {
       "n": 8534,
       "muestra": "ok",
       "pct_formal_pleno": 29.96,
-      "mediana_ingreso": 1400000.0
+      "mediana_ingreso": 1404705.0
     },
     "Norte de Santander": {
       "n": 4385,
       "muestra": "ok",
-      "pct_formal_pleno": 58.55,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 58.51,
+      "mediana_ingreso": 1482196.0
     },
     "Putumayo": {
       "n": 452,
       "muestra": "ok",
       "pct_formal_pleno": 22.35,
-      "mediana_ingreso": 3000000.0
+      "mediana_ingreso": 3010082.0
     },
     "Quindío": {
       "n": 7308,
       "muestra": "ok",
-      "pct_formal_pleno": 55.2,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 55.18,
+      "mediana_ingreso": 1465560.0
     },
     "Risaralda": {
       "n": 10422,
       "muestra": "ok",
-      "pct_formal_pleno": 58.45,
-      "mediana_ingreso": 1500000.0
+      "pct_formal_pleno": 58.43,
+      "mediana_ingreso": 1519661.0
     },
     "San Andrés": {
       "n": 2729,
       "muestra": "ok",
-      "pct_formal_pleno": 64.92,
-      "mediana_ingreso": 1700000.0
+      "pct_formal_pleno": 64.88,
+      "mediana_ingreso": 1714412.0
     },
     "Santander": {
       "n": 9672,
       "muestra": "ok",
-      "pct_formal_pleno": 60.22,
-      "mediana_ingreso": 1500000.0
+      "pct_formal_pleno": 60.18,
+      "mediana_ingreso": 1515527.0
     },
     "Sucre": {
       "n": 5287,
       "muestra": "ok",
       "pct_formal_pleno": 30.64,
-      "mediana_ingreso": 1400000.0
+      "mediana_ingreso": 1427249.0
     },
     "Tolima": {
       "n": 5996,
       "muestra": "ok",
-      "pct_formal_pleno": 42.11,
-      "mediana_ingreso": 1423500.0
+      "pct_formal_pleno": 42.08,
+      "mediana_ingreso": 1454873.0
     },
     "Valle del Cauca": {
       "n": 11313,
       "muestra": "ok",
-      "pct_formal_pleno": 60.03,
-      "mediana_ingreso": 1500000.0
+      "pct_formal_pleno": 59.99,
+      "mediana_ingreso": 1515527.0
     },
     "Vaupés": {
       "n": 834,
       "muestra": "ok",
       "pct_formal_pleno": 52.24,
-      "mediana_ingreso": 2000000.0
+      "mediana_ingreso": 2026214.0
     },
     "Vichada": {
       "n": 658,
       "muestra": "ok",
       "pct_formal_pleno": 56.08,
-      "mediana_ingreso": 1800000.0
+      "mediana_ingreso": 1815259.0
     }
   }
 }

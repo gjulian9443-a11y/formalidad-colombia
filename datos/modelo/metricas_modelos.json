@@ -1,58 +1,211 @@
 {
-  "generado": "2026-11-01 18:31:43",
+  "generado": "2026-11-28 20:51:58",
+  "version": "v4_sin_como",
   "datos": {
     "filas": 541539,
     "train": 379077,
     "test": 162462,
     "split": "70/30, set.seed(123)",
-    "ponderado": false
+    "ponderado": false,
+    "train_ingreso_observados": 373722,
+    "test_ingreso_observados": 160147
   },
   "formalidad": {
-    "modelo": "LightGBM sin tipo_contrato",
-    "target": "empleo_formal_pleno",
-    "rondas": 924,
+    "modelo": "LightGBM v4 sin_como",
+    "target": "empleo_formal_pleno (garantías del puesto)",
+    "rondas": 616,
     "umbral": 0.5,
-    "AUC_IC95": [0.867068, 0.870527],
-    "AUC": 0.868797,
-    "Accuracy": 0.792462,
-    "Sensibilidad": 0.848675,
-    "Especificidad": 0.726836,
-    "Precision": 0.783882,
-    "F1": 0.814993,
-    "Brier": 0.144474,
-    "VP": 74265,
-    "VN": 54480,
-    "FP": 20475,
-    "FN": 13242
+    "AUC_IC95": [0.842915, 0.846687],
+    "AUC": 0.844801,
+    "Accuracy": 0.769805,
+    "Sensibilidad": 0.82842,
+    "Especificidad": 0.701536,
+    "Precision": 0.763745,
+    "F1": 0.794769,
+    "Brier": 0.158128,
+    "VP": 72413,
+    "VN": 52651,
+    "FP": 22400,
+    "FN": 14998
   },
   "ingreso": {
-    "modelo": "LightGBM sin tipo_contrato",
-    "target": "log1p(ingreso_laboral_total)",
-    "rondas": 321,
-    "R2": 0.621261,
-    "RMSE_log": 0.42203,
-    "MAPE": 34.195599,
-    "MAE": 584691.182717,
-    "MedAE": 268491.253123,
-    "Cociente_mediano": 0.990703,
-    "Cobertura_80": 79.977472,
-    "Ancho_mediano_80": 1261515.169423,
-    "metodo_intervalo": "expm1(pred_log + q10/q90 de residuos OOF por grupo)",
+    "modelo": "LightGBM v4 sin_como",
+    "target": "log1p(ingreso laboral real, pesos dic 2025)",
+    "rondas": 220,
+    "R2": 0.587148,
+    "R2_log": 0.587147,
+    "RMSE_log": 0.437652,
+    "MAPE": 36.262234,
+    "MAE": 642006.887273,
+    "MedAE": 299127.715034,
+    "Cociente_mediano": 0.981778,
+    "Cobertura_80": 80.087045,
+    "Ancho_mediano_80": 1354554.915618,
+    "metodo_intervalo": "expm1(pred_log + q10/q90 de residuos OOF por grupo educativo x banda de edad)",
     "cuantiles_oof": [
       {
         "grupo": "Posgrado gran ciudad",
-        "q10": -0.615305,
-        "q90": 0.650727
+        "q10": -0.635498,
+        "q90": 0.669198
       },
       {
         "grupo": "Posgrado resto",
-        "q10": -0.536452,
-        "q90": 0.526952
+        "q10": -0.551289,
+        "q90": 0.537945
       },
       {
         "grupo": "Sin posgrado",
-        "q10": -0.423727,
-        "q90": 0.437524
+        "q10": -0.449975,
+        "q90": 0.449341
+      }
+    ],
+    "cuantiles_oof_grupo_banda": [
+      {
+        "grupo": "Posgrado gran ciudad",
+        "banda": "15-17",
+        "q10": -0.635498,
+        "q90": 0.669198,
+        "n": 0
+      },
+      {
+        "grupo": "Posgrado gran ciudad",
+        "banda": "18-24",
+        "q10": -0.635498,
+        "q90": 0.669198,
+        "n": 81
+      },
+      {
+        "grupo": "Posgrado gran ciudad",
+        "banda": "25-34",
+        "q10": -0.592454,
+        "q90": 0.652533,
+        "n": 1670
+      },
+      {
+        "grupo": "Posgrado gran ciudad",
+        "banda": "35-44",
+        "q10": -0.636092,
+        "q90": 0.709046,
+        "n": 2396
+      },
+      {
+        "grupo": "Posgrado gran ciudad",
+        "banda": "45-54",
+        "q10": -0.64669,
+        "q90": 0.688338,
+        "n": 1550
+      },
+      {
+        "grupo": "Posgrado gran ciudad",
+        "banda": "55-64",
+        "q10": -0.675925,
+        "q90": 0.624451,
+        "n": 910
+      },
+      {
+        "grupo": "Posgrado gran ciudad",
+        "banda": "65+",
+        "q10": -0.635498,
+        "q90": 0.669198,
+        "n": 182
+      },
+      {
+        "grupo": "Posgrado resto",
+        "banda": "15-17",
+        "q10": -0.551289,
+        "q90": 0.537945,
+        "n": 0
+      },
+      {
+        "grupo": "Posgrado resto",
+        "banda": "18-24",
+        "q10": -0.489541,
+        "q90": 0.492025,
+        "n": 237
+      },
+      {
+        "grupo": "Posgrado resto",
+        "banda": "25-34",
+        "q10": -0.553101,
+        "q90": 0.551886,
+        "n": 4242
+      },
+      {
+        "grupo": "Posgrado resto",
+        "banda": "35-44",
+        "q10": -0.571514,
+        "q90": 0.572321,
+        "n": 6972
+      },
+      {
+        "grupo": "Posgrado resto",
+        "banda": "45-54",
+        "q10": -0.553107,
+        "q90": 0.533847,
+        "n": 5589
+      },
+      {
+        "grupo": "Posgrado resto",
+        "banda": "55-64",
+        "q10": -0.521463,
+        "q90": 0.472777,
+        "n": 3914
+      },
+      {
+        "grupo": "Posgrado resto",
+        "banda": "65+",
+        "q10": -0.524993,
+        "q90": 0.509139,
+        "n": 1049
+      },
+      {
+        "grupo": "Sin posgrado",
+        "banda": "15-17",
+        "q10": -0.990761,
+        "q90": 0.838756,
+        "n": 2015
+      },
+      {
+        "grupo": "Sin posgrado",
+        "banda": "18-24",
+        "q10": -0.49996,
+        "q90": 0.449293,
+        "n": 48440
+      },
+      {
+        "grupo": "Sin posgrado",
+        "banda": "25-34",
+        "q10": -0.39862,
+        "q90": 0.407681,
+        "n": 102400
+      },
+      {
+        "grupo": "Sin posgrado",
+        "banda": "35-44",
+        "q10": -0.422812,
+        "q90": 0.431854,
+        "n": 86306
+      },
+      {
+        "grupo": "Sin posgrado",
+        "banda": "45-54",
+        "q10": -0.458197,
+        "q90": 0.457236,
+        "n": 60986
+      },
+      {
+        "grupo": "Sin posgrado",
+        "banda": "55-64",
+        "q10": -0.520051,
+        "q90": 0.511855,
+        "n": 36111
+      },
+      {
+        "grupo": "Sin posgrado",
+        "banda": "65+",
+        "q10": -0.70583,
+        "q90": 0.624378,
+        "n": 8672
       }
     ]
   }

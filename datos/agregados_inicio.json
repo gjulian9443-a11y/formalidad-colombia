@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generado": "2026-11-01 18:47:13",
+    "generado": "2026-11-29 01:43:04",
     "fuente": "GEIH 2023-2025 (DANE), ocupados dependientes — df_ocupados_carac_2023_2025.csv",
     "filas": 541539,
     "ponderacion": "factor_expansion",
@@ -11,9 +11,10 @@
     },
     "unidades": "pct en 0-100; ingresos en COP mensuales (mediana ponderada)",
     "periodo_formalidad": "2023-2025 (36 meses)",
-    "periodo_ingresos": "2025, en pesos de 2025 (la serie anual usa la mediana de cada año, en pesos de ese año)",
+    "periodo_ingresos": "2025, en pesos reales de diciembre de 2025 (IPC del DANE); solo ingresos observados (sin imputados); la serie anual usa la mediana de cada año en esos mismos pesos",
+    "etiqueta": "empleo_formal_pleno v4: garantías del puesto (salud como cotizante; pensionados evaluados en las 4 garantías del puesto)",
     "textos_para_la_pagina": {
-      "nota_ingresos": "Los ingresos son de 2025, en pesos de 2025: ingreso laboral mensual típico (mediana) de los empleados.",
+      "nota_ingresos": "Los ingresos son de 2025, en pesos de diciembre de 2025: ingreso laboral mensual típico (mediana) de los empleados que declararon su ingreso.",
       "nota_comparabilidad": "Formal pleno no es la cifra oficial de informalidad del DANE ni la meta del CONPES 3918: aquí solo se cuentan empleados y se exigen las 6 garantías; el DANE incluye a los independientes y mira salud y pensión. Por eso las cifras no se pueden comparar.",
       "nota_5_millones": "Muchas personas reportan exactamente $5.000.000; cuando una mediana cae ahí se escribe 'alrededor de $5 millones'."
     }
@@ -27,16 +28,16 @@
   "nacional_2023_2025": {
     "n": 541539,
     "muestra": "ok",
-    "pct_formal_pleno": 58.95,
-    "pct_no_formal": 41.05,
+    "pct_formal_pleno": 58.88,
+    "pct_no_formal": 41.12,
     "participacion": 100.0,
     "empleados_prom_mes": 11802725.0,
     "anio_ingreso": 2025,
-    "n_ingreso": 181178,
+    "n_ingreso": 180233,
     "muestra_ingreso": "ok",
-    "mediana_ingreso": 1550000.0,
-    "mediana_ingreso_formal": 1800000.0,
-    "mediana_ingreso_no_formal": 1400000.0
+    "mediana_ingreso": 1576512.0,
+    "mediana_ingreso_formal": 1823593.0,
+    "mediana_ingreso_no_formal": 1414491.0
   },
   "empleados_representados": {
     "anio_ref": 2025,
@@ -49,46 +50,46 @@
       "anio": 2023,
       "n": 181180,
       "muestra": "ok",
-      "pct_formal_pleno": 56.6,
-      "pct_no_formal": 43.4,
+      "pct_formal_pleno": 56.52,
+      "pct_no_formal": 43.48,
       "participacion": null,
       "empleados_prom_mes": 11484986.0,
       "anio_ingreso": "año del grupo",
-      "n_ingreso": 181180,
+      "n_ingreso": 178071,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1300000.0,
-      "mediana_ingreso_formal": 1500000.0,
-      "mediana_ingreso_no_formal": 1160000.0
+      "mediana_ingreso": 1449845.0,
+      "mediana_ingreso_formal": 1707318.0,
+      "mediana_ingreso_no_formal": 1304625.0
     },
     {
       "anio": 2024,
       "n": 179181,
       "muestra": "ok",
-      "pct_formal_pleno": 59.06,
-      "pct_no_formal": 40.94,
+      "pct_formal_pleno": 58.98,
+      "pct_no_formal": 41.02,
       "participacion": null,
       "empleados_prom_mes": 11756606.0,
       "anio_ingreso": "año del grupo",
-      "n_ingreso": 179181,
+      "n_ingreso": 175565,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1400000.0,
-      "mediana_ingreso_formal": 1600000.0,
-      "mediana_ingreso_no_formal": 1300000.0
+      "mediana_ingreso": 1482153.0,
+      "mediana_ingreso_formal": 1722024.0,
+      "mediana_ingreso_no_formal": 1372563.0
     },
     {
       "anio": 2025,
       "n": 181178,
       "muestra": "ok",
-      "pct_formal_pleno": 61.05,
-      "pct_no_formal": 38.95,
+      "pct_formal_pleno": 61.02,
+      "pct_no_formal": 38.98,
       "participacion": null,
       "empleados_prom_mes": 12166582.0,
       "anio_ingreso": "año del grupo",
-      "n_ingreso": 181178,
+      "n_ingreso": 180233,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1550000.0,
-      "mediana_ingreso_formal": 1800000.0,
-      "mediana_ingreso_no_formal": 1400000.0
+      "mediana_ingreso": 1576512.0,
+      "mediana_ingreso_formal": 1823593.0,
+      "mediana_ingreso_no_formal": 1414491.0
     }
   ],
   "por_departamento": [
@@ -96,14 +97,14 @@
       "departamento": "Bogotá D.C.",
       "n": 26841,
       "muestra": "ok",
-      "pct_formal_pleno": 74.24,
-      "pct_no_formal": 25.76,
+      "pct_formal_pleno": 74.14,
+      "pct_no_formal": 25.86,
       "participacion": 23.59,
       "empleados_prom_mes": 2783891.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 8982,
+      "n_ingreso": 8808,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1800000.0
+      "mediana_ingreso": 1825536.0
     },
     {
       "departamento": "Amazonas",
@@ -114,126 +115,126 @@
       "participacion": 0.05,
       "empleados_prom_mes": 5659.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 751,
+      "n_ingreso": 749,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 2100000.0
+      "mediana_ingreso": 2110952.0
     },
     {
       "departamento": "Cundinamarca",
       "n": 13372,
       "muestra": "ok",
-      "pct_formal_pleno": 67.35,
-      "pct_no_formal": 32.65,
+      "pct_formal_pleno": 67.25,
+      "pct_no_formal": 32.75,
       "participacion": 8.76,
       "empleados_prom_mes": 1034088.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 4463,
+      "n_ingreso": 4459,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1512716.0
     },
     {
       "departamento": "San Andrés",
       "n": 8439,
       "muestra": "ok",
-      "pct_formal_pleno": 66.88,
-      "pct_no_formal": 33.12,
+      "pct_formal_pleno": 66.84,
+      "pct_no_formal": 33.16,
       "participacion": 0.12,
       "empleados_prom_mes": 13965.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 2729,
+      "n_ingreso": 2696,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1700000.0
+      "mediana_ingreso": 1714412.0
     },
     {
       "departamento": "Bolívar",
       "n": 18212,
       "muestra": "ok",
-      "pct_formal_pleno": 63.3,
-      "pct_no_formal": 36.7,
+      "pct_formal_pleno": 63.23,
+      "pct_no_formal": 36.77,
       "participacion": 2.58,
       "empleados_prom_mes": 304330.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 6067,
+      "n_ingreso": 5993,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1465560.0
     },
     {
       "departamento": "Antioquia",
       "n": 44668,
       "muestra": "ok",
-      "pct_formal_pleno": 62.8,
-      "pct_no_formal": 37.2,
+      "pct_formal_pleno": 62.74,
+      "pct_no_formal": 37.26,
       "participacion": 16.62,
       "empleados_prom_mes": 1962151.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 14770,
+      "n_ingreso": 14725,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1623000.0
+      "mediana_ingreso": 1651304.0
     },
     {
       "departamento": "Atlántico",
       "n": 24061,
       "muestra": "ok",
-      "pct_formal_pleno": 59.6,
-      "pct_no_formal": 40.4,
+      "pct_formal_pleno": 59.54,
+      "pct_no_formal": 40.46,
       "participacion": 5.33,
       "empleados_prom_mes": 629114.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 8051,
+      "n_ingreso": 8016,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1536219.0
     },
     {
       "departamento": "Caldas",
       "n": 33184,
       "muestra": "ok",
-      "pct_formal_pleno": 59.56,
-      "pct_no_formal": 40.44,
+      "pct_formal_pleno": 59.51,
+      "pct_no_formal": 40.49,
       "participacion": 2.24,
       "empleados_prom_mes": 264491.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 11149,
+      "n_ingreso": 11092,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1465560.0
     },
     {
       "departamento": "Casanare",
       "n": 4296,
       "muestra": "ok",
-      "pct_formal_pleno": 59.36,
-      "pct_no_formal": 40.64,
+      "pct_formal_pleno": 59.34,
+      "pct_no_formal": 40.66,
       "participacion": 0.38,
       "empleados_prom_mes": 44394.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 1453,
+      "n_ingreso": 1451,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1600000.0
+      "mediana_ingreso": 1608344.0
     },
     {
       "departamento": "Valle del Cauca",
       "n": 34572,
       "muestra": "ok",
-      "pct_formal_pleno": 58.01,
-      "pct_no_formal": 41.99,
+      "pct_formal_pleno": 57.95,
+      "pct_no_formal": 42.05,
       "participacion": 10.0,
       "empleados_prom_mes": 1180462.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 11313,
+      "n_ingreso": 11153,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1515527.0
     },
     {
       "departamento": "Norte de Santander",
       "n": 13697,
       "muestra": "ok",
-      "pct_formal_pleno": 57.83,
-      "pct_no_formal": 42.17,
+      "pct_formal_pleno": 57.79,
+      "pct_no_formal": 42.21,
       "participacion": 1.89,
       "empleados_prom_mes": 222872.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 4385,
+      "n_ingreso": 4380,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1482196.0
     },
     {
       "departamento": "Arauca",
@@ -244,48 +245,48 @@
       "participacion": 0.12,
       "empleados_prom_mes": 14334.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 810,
+      "n_ingreso": 806,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1503951.0
     },
     {
       "departamento": "Santander",
       "n": 29172,
       "muestra": "ok",
-      "pct_formal_pleno": 56.16,
-      "pct_no_formal": 43.84,
+      "pct_formal_pleno": 56.13,
+      "pct_no_formal": 43.87,
       "participacion": 4.66,
       "empleados_prom_mes": 549540.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 9672,
+      "n_ingreso": 9624,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1515527.0
     },
     {
       "departamento": "Meta",
       "n": 22522,
       "muestra": "ok",
-      "pct_formal_pleno": 52.93,
-      "pct_no_formal": 47.07,
+      "pct_formal_pleno": 52.92,
+      "pct_no_formal": 47.08,
       "participacion": 2.13,
       "empleados_prom_mes": 251184.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 7581,
+      "n_ingreso": 7573,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1465560.0
     },
     {
       "departamento": "Risaralda",
       "n": 30827,
       "muestra": "ok",
-      "pct_formal_pleno": 52.92,
-      "pct_no_formal": 47.08,
+      "pct_formal_pleno": 52.71,
+      "pct_no_formal": 47.29,
       "participacion": 2.21,
       "empleados_prom_mes": 260861.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 10422,
+      "n_ingreso": 10394,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1519661.0
     },
     {
       "departamento": "Vaupés",
@@ -298,20 +299,20 @@
       "anio_ingreso": 2025,
       "n_ingreso": 834,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 2000000.0
+      "mediana_ingreso": 2026214.0
     },
     {
       "departamento": "Quindío",
       "n": 20755,
       "muestra": "ok",
-      "pct_formal_pleno": 50.79,
-      "pct_no_formal": 49.21,
+      "pct_formal_pleno": 50.75,
+      "pct_no_formal": 49.25,
       "participacion": 1.13,
       "empleados_prom_mes": 133017.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 7308,
+      "n_ingreso": 7298,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1465560.0
     },
     {
       "departamento": "Vichada",
@@ -322,9 +323,9 @@
       "participacion": 0.03,
       "empleados_prom_mes": 3236.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 658,
+      "n_ingreso": 657,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1800000.0
+      "mediana_ingreso": 1815259.0
     },
     {
       "departamento": "Huila",
@@ -335,113 +336,113 @@
       "participacion": 1.19,
       "empleados_prom_mes": 140962.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5359,
+      "n_ingreso": 5357,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1512716.0
     },
     {
       "departamento": "Tolima",
       "n": 16729,
       "muestra": "ok",
-      "pct_formal_pleno": 44.66,
-      "pct_no_formal": 55.34,
+      "pct_formal_pleno": 44.59,
+      "pct_no_formal": 55.41,
       "participacion": 2.19,
       "empleados_prom_mes": 258759.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5996,
+      "n_ingreso": 5991,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1454873.0
     },
     {
       "departamento": "Cauca",
       "n": 17325,
       "muestra": "ok",
-      "pct_formal_pleno": 41.29,
-      "pct_no_formal": 58.71,
+      "pct_formal_pleno": 41.25,
+      "pct_no_formal": 58.75,
       "participacion": 1.61,
       "empleados_prom_mes": 189732.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5433,
+      "n_ingreso": 5386,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1438235.0
     },
     {
       "departamento": "Cesar",
       "n": 15300,
       "muestra": "ok",
-      "pct_formal_pleno": 39.47,
-      "pct_no_formal": 60.53,
+      "pct_formal_pleno": 39.45,
+      "pct_no_formal": 60.55,
       "participacion": 1.72,
       "empleados_prom_mes": 202605.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5392,
+      "n_ingreso": 5377,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423000.0
+      "mediana_ingreso": 1438235.0
     },
     {
       "departamento": "Boyacá",
       "n": 20846,
       "muestra": "ok",
-      "pct_formal_pleno": 37.96,
-      "pct_no_formal": 62.04,
+      "pct_formal_pleno": 37.95,
+      "pct_no_formal": 62.05,
       "participacion": 2.21,
       "empleados_prom_mes": 260345.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 7033,
+      "n_ingreso": 7019,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1448325.0
     },
     {
       "departamento": "La Guajira",
       "n": 11705,
       "muestra": "ok",
-      "pct_formal_pleno": 32.7,
-      "pct_no_formal": 67.3,
+      "pct_formal_pleno": 32.69,
+      "pct_no_formal": 67.31,
       "participacion": 0.83,
       "empleados_prom_mes": 97705.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 3766,
+      "n_ingreso": 3705,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1435568.0
     },
     {
       "departamento": "Caquetá",
       "n": 15941,
       "muestra": "ok",
-      "pct_formal_pleno": 31.65,
-      "pct_no_formal": 68.35,
+      "pct_formal_pleno": 31.64,
+      "pct_no_formal": 68.36,
       "participacion": 0.61,
       "empleados_prom_mes": 71612.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5484,
+      "n_ingreso": 5483,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1500000.0
+      "mediana_ingreso": 1544320.0
     },
     {
       "departamento": "Magdalena",
       "n": 16793,
       "muestra": "ok",
-      "pct_formal_pleno": 31.59,
-      "pct_no_formal": 68.41,
+      "pct_formal_pleno": 31.56,
+      "pct_no_formal": 68.44,
       "participacion": 1.52,
       "empleados_prom_mes": 179180.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5790,
+      "n_ingreso": 5779,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1423500.0
+      "mediana_ingreso": 1443695.0
     },
     {
       "departamento": "Nariño",
       "n": 25694,
       "muestra": "ok",
-      "pct_formal_pleno": 28.74,
-      "pct_no_formal": 71.26,
+      "pct_formal_pleno": 28.73,
+      "pct_no_formal": 71.27,
       "participacion": 2.18,
       "empleados_prom_mes": 257886.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 8534,
+      "n_ingreso": 8498,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1400000.0
+      "mediana_ingreso": 1404705.0
     },
     {
       "departamento": "Sucre",
@@ -452,9 +453,9 @@
       "participacion": 1.06,
       "empleados_prom_mes": 124974.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5287,
+      "n_ingreso": 5271,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1400000.0
+      "mediana_ingreso": 1427249.0
     },
     {
       "departamento": "Putumayo",
@@ -467,7 +468,7 @@
       "anio_ingreso": 2025,
       "n_ingreso": 452,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 3000000.0
+      "mediana_ingreso": 3010082.0
     },
     {
       "departamento": "Córdoba",
@@ -478,9 +479,9 @@
       "participacion": 2.42,
       "empleados_prom_mes": 285163.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 5455,
+      "n_ingreso": 5428,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1300000.0
+      "mediana_ingreso": 1366310.0
     },
     {
       "departamento": "Guaviare",
@@ -491,9 +492,9 @@
       "participacion": 0.09,
       "empleados_prom_mes": 10777.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 1212,
+      "n_ingreso": 1209,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1540000.0
+      "mediana_ingreso": 1576512.0
     },
     {
       "departamento": "Guainía",
@@ -506,7 +507,7 @@
       "anio_ingreso": 2025,
       "n_ingreso": 503,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1600000.0
+      "mediana_ingreso": 1604214.0
     },
     {
       "departamento": "Chocó",
@@ -517,9 +518,9 @@
       "participacion": 0.48,
       "empleados_prom_mes": 56652.0,
       "anio_ingreso": 2025,
-      "n_ingreso": 4084,
+      "n_ingreso": 4067,
       "muestra_ingreso": "ok",
-      "mediana_ingreso": 1400000.0
+      "mediana_ingreso": 1427249.0
     }
   ],
   "ranking_departamentos": {
@@ -528,14 +529,14 @@
         "departamento": "Bogotá D.C.",
         "n": 26841,
         "muestra": "ok",
-        "pct_formal_pleno": 74.24,
-        "pct_no_formal": 25.76,
+        "pct_formal_pleno": 74.14,
+        "pct_no_formal": 25.86,
         "participacion": 23.59,
         "empleados_prom_mes": 2783891.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 8982,
+        "n_ingreso": 8808,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1800000.0
+        "mediana_ingreso": 1825536.0
       },
       {
         "departamento": "Amazonas",
@@ -546,48 +547,48 @@
         "participacion": 0.05,
         "empleados_prom_mes": 5659.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 751,
+        "n_ingreso": 749,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 2100000.0
+        "mediana_ingreso": 2110952.0
       },
       {
         "departamento": "Cundinamarca",
         "n": 13372,
         "muestra": "ok",
-        "pct_formal_pleno": 67.35,
-        "pct_no_formal": 32.65,
+        "pct_formal_pleno": 67.25,
+        "pct_no_formal": 32.75,
         "participacion": 8.76,
         "empleados_prom_mes": 1034088.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 4463,
+        "n_ingreso": 4459,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1500000.0
+        "mediana_ingreso": 1512716.0
       },
       {
         "departamento": "San Andrés",
         "n": 8439,
         "muestra": "ok",
-        "pct_formal_pleno": 66.88,
-        "pct_no_formal": 33.12,
+        "pct_formal_pleno": 66.84,
+        "pct_no_formal": 33.16,
         "participacion": 0.12,
         "empleados_prom_mes": 13965.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 2729,
+        "n_ingreso": 2696,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1700000.0
+        "mediana_ingreso": 1714412.0
       },
       {
         "departamento": "Bolívar",
         "n": 18212,
         "muestra": "ok",
-        "pct_formal_pleno": 63.3,
-        "pct_no_formal": 36.7,
+        "pct_formal_pleno": 63.23,
+        "pct_no_formal": 36.77,
         "participacion": 2.58,
         "empleados_prom_mes": 304330.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 6067,
+        "n_ingreso": 5993,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1423500.0
+        "mediana_ingreso": 1465560.0
       }
     ],
     "menos_formales": [
@@ -600,9 +601,9 @@
         "participacion": 0.48,
         "empleados_prom_mes": 56652.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 4084,
+        "n_ingreso": 4067,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1400000.0
+        "mediana_ingreso": 1427249.0
       },
       {
         "departamento": "Guainía",
@@ -615,7 +616,7 @@
         "anio_ingreso": 2025,
         "n_ingreso": 503,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1600000.0
+        "mediana_ingreso": 1604214.0
       },
       {
         "departamento": "Guaviare",
@@ -626,9 +627,9 @@
         "participacion": 0.09,
         "empleados_prom_mes": 10777.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 1212,
+        "n_ingreso": 1209,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1540000.0
+        "mediana_ingreso": 1576512.0
       },
       {
         "departamento": "Córdoba",
@@ -639,9 +640,9 @@
         "participacion": 2.42,
         "empleados_prom_mes": 285163.0,
         "anio_ingreso": 2025,
-        "n_ingreso": 5455,
+        "n_ingreso": 5428,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 1300000.0
+        "mediana_ingreso": 1366310.0
       },
       {
         "departamento": "Putumayo",
@@ -654,7 +655,7 @@
         "anio_ingreso": 2025,
         "n_ingreso": 452,
         "muestra_ingreso": "ok",
-        "mediana_ingreso": 3000000.0
+        "mediana_ingreso": 3010082.0
       }
     ]
   }
