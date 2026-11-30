@@ -77,7 +77,7 @@ def _mensaje_brecha(f: dict, modulo: str) -> str:
     sentido = "más" if f["efecto"] > 0 else "menos"
     grupo = {"Femenino": "las mujeres", "Masculino": "los hombres"}.get(f["valor"], f"las personas con {f['valor'].lower()}")
     if modulo == "ingreso":
-        dato = f"{grupo} con un perfil similar al tuyo ganan en promedio ~{abs(f['efecto']):.0f}% {sentido}"
+        dato = f"{grupo} con un perfil similar al tuyo ganan en promedio ~{abs(f['efecto']):.0f} % {sentido}"
     else:
         dato = f"{grupo} con un perfil similar al tuyo tienen ~{abs(f['efecto']):.1f} puntos {sentido} de probabilidad de empleo formal"
     return (f"{f['etiqueta']} ({f['valor']}): en el mercado laboral colombiano (GEIH 2023-2025) {dato}. "
@@ -194,7 +194,7 @@ class Simulador:
         Errores (bloquean): E0 falta/opción inválida | E1 edad fuera de rango | E2 edad menor que la mínima
         plausible para el nivel educativo | E3 combinación de respuestas casi inexistente.
         Advertencias: A2 edad atípica para el nivel | A3 combinación poco frecuente |
-        A5 opción con muy pocos casos.
+        A5 opción con muy pocos casos | A6 departamento solo-capital (la GEIH cubre solo la capital).
         """
         variables = self._vars_modulo(modulo)
         canon, errores = self._canonizar(respuestas, variables)
@@ -232,13 +232,25 @@ class Simulador:
             n = par["conteos"].get(canon[a], {}).get(canon[b], 0)
             desc = f"{ETIQUETAS.get(a, a)} '{canon[a]}' con {ETIQUETAS.get(b, b).lower()} '{canon[b]}'"
             if n < n_bloq:
-                errores.append({"regla": "E3", "variable": f"{a}+{b}", "par": nombre,
-                                "mensaje": f"La combinación {desc} prácticamente no existe en los datos ({n} casos). "
-                                           f"Revisa tus respuestas."})
+                if nombre == "departamento_zona" and canon[b] == "Resto":
+                    msg = (f"En {canon[a]} la encuesta (GEIH) solo cubre la capital: no hay datos de "
+                           f"zona rural. Elige 'Cabecera municipal' para esta estimación.")
+                else:
+                    msg = (f"La combinación {desc} prácticamente no existe en los datos ({n} casos). "
+                           f"Revisa tus respuestas.")
+                errores.append({"regla": "E3", "variable": f"{a}+{b}", "par": nombre, "mensaje": msg})
             elif n < n_raro:
                 advertencias.append({"regla": "A3", "variable": f"{a}+{b}", "par": nombre,
                                      "mensaje": f"La combinación {desc} es poco frecuente ({n} casos): "
                                                 f"la estimación es menos confiable."})
+
+        # A6: departamento donde la GEIH solo cubre la capital (sin observaciones en zona Resto)
+        if "departamento" in canon and "zona" in canon and "departamento_zona" in val["pares"]:
+            cont = val["pares"]["departamento_zona"]["conteos"].get(canon["departamento"], {})
+            if cont.get("Resto", 0) == 0 and canon["zona"] == "Cabecera":
+                advertencias.append({"regla": "A6", "variable": "departamento+zona",
+                                     "mensaje": f"En {canon['departamento']} la encuesta (GEIH) solo cubre la capital: "
+                                                f"el resultado describe la ciudad capital, no todo el departamento."})
 
         # Opciones con muy pocos casos
         for v in variables:
@@ -311,14 +323,14 @@ class Simulador:
             if f["tipo"] == "brecha_observada":
                 mensajes.append(_mensaje_brecha(f, modulo))
             elif modulo == "ingreso":
-                mensajes.append(f"{f['etiqueta']} ({f['valor']}) sube tu ingreso estimado en {f['efecto']:.0f}% frente al perfil promedio.")
+                mensajes.append(f"{f['etiqueta']} ({f['valor']}) sube tu ingreso estimado en {f['efecto']:.0f} % frente al perfil promedio.")
             else:
                 mensajes.append(f"{f['etiqueta']} ({f['valor']}) sube tu probabilidad de empleo formal en {f['efecto']:.1f} puntos.")
         for f in bajan:
             if f["tipo"] == "brecha_observada":
                 mensajes.append(_mensaje_brecha(f, modulo))
             elif modulo == "ingreso":
-                mensajes.append(f"{f['etiqueta']} ({f['valor']}) reduce tu ingreso estimado en {abs(f['efecto']):.0f}% frente al perfil promedio.")
+                mensajes.append(f"{f['etiqueta']} ({f['valor']}) reduce tu ingreso estimado en {abs(f['efecto']):.0f} % frente al perfil promedio.")
             else:
                 mensajes.append(f"{f['etiqueta']} ({f['valor']}) reduce tu probabilidad de empleo formal en {abs(f['efecto']):.1f} puntos.")
         limpiar = lambda fs: [{k: f[k] for k in ("variable", "etiqueta", "valor", "shap", "efecto", "tipo")} for f in fs]

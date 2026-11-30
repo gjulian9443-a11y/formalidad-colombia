@@ -61,7 +61,7 @@ def dona(pct_formal: float, oscuro: bool = False, alto: int = 220, etiqueta: str
         textinfo="none",
         hovertemplate="%{label}: %{value:.1f} %<extra></extra>",
     ))
-    fig.add_annotation(text=f"<b>{D.pct(pct_formal)} %</b>", x=0.5, y=0.54, showarrow=False,
+    fig.add_annotation(text=("<b>&lt;1 %</b>" if 0 <= pct_formal < 0.5 else f"<b>{D.pct(pct_formal)} %</b>"), x=0.5, y=0.54, showarrow=False,
                        font=dict(family=FUENTE_TITULOS, size=26, color=t["texto"]))
     fig.add_annotation(text=etiqueta, x=0.5, y=0.38, showarrow=False, font=dict(size=11, color=t["suave"]))
     return _base(fig, oscuro, alto)
@@ -311,7 +311,7 @@ def torta(etiquetas: list[str], valores: list[float], oscuro: bool = False, alto
     fig = go.Figure(go.Pie(
         labels=etiquetas, values=valores, sort=False, direction="clockwise",
         marker=dict(colors=colores[: len(valores)], line=dict(color=t["hueco"], width=2)),
-        textinfo="percent", texttemplate="%{percent:.0%}", textfont=dict(size=11, color="#FFFFFF"),
+        text=[f"{v / sum(valores) * 100:.0f} %" for v in valores], textinfo="text", textfont=dict(size=11, color="#FFFFFF"),
         insidetextorientation="horizontal",
         hovertemplate="%{label}: %{value:.1f} %<extra></extra>",
     ))

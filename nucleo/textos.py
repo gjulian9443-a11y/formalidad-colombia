@@ -39,7 +39,7 @@ PAGINAS = {
     "explorar": (
         "Explora los datos",
         "Explora los datos",
-        "Filtra por departamento, sexo, educación o sector; el asistente te explica lo que ves.",
+        "Filtra por departamento, sexo, educación u oficio; el asistente te explica lo que ves.",
         ":material/bar_chart:",
     ),
     "metodologia": (
@@ -141,7 +141,7 @@ PORTADA_CIFRAS = [
 PORTADA_PUERTAS = [
     ("01", "Formalidad en 7 preguntas", "Lo que más se preguntan las personas, respondido con datos.", "preguntas"),
     ("02", "Simula un trabajo", "Probabilidad de que un trabajo así sea formal pleno, e ingreso estimado.", "simulador"),
-    ("03", "Explora los datos", "Filtra por departamento, sexo, educación o sector.", "explorar"),
+    ("03", "Explora los datos", "Filtra por departamento, sexo, educación u oficio.", "explorar"),
     ("04 · IA", "Habla con el asistente", "Sube tu hoja de vida o conversa, y te explica los datos.", "asistente"),
 ]
 PORTADA_TABLERO = "Ir al tablero completo →"
@@ -376,7 +376,7 @@ SIM_INTRO = (
 )
 # (clave, título, texto, ícono)
 SIM_ENTRADAS = [
-    ("preguntas", "Responde 11 preguntas y descubre qué tan formal sería un trabajo así",
+    ("preguntas", "Responde hasta 11 preguntas y descubre qué tan formal sería un trabajo así",
      "En unos 3 minutos conoces la probabilidad de que sea formal pleno y cuánto suele pagar.", "simulador"),
     ("asistente", "Deja que el asistente las responda por ti",
      "Sube tu hoja de vida o conversa con él, y llegas al mismo resultado.", "hoja"),

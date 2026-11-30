@@ -18,6 +18,7 @@ import urllib.request
 
 import streamlit as st
 
+from nucleo import datos as D
 from nucleo import textos as T
 
 
@@ -156,6 +157,16 @@ def cifras_ok(texto: str, datos) -> bool:
     return True
 
 
+def normalizar_montos(texto: str) -> str:
+    """Pone los montos del asistente en el formato de las tarjetas: «$0,9 M» → «$900 mil», «$949.000» → «$950 mil»."""
+    def _m(mo):
+        return D.millones(float(mo.group(1).replace(",", ".")) * 1_000_000)
+    def _p(mo):
+        return D.millones(float(mo.group(1).replace(".", "")))
+    t = re.sub(r"\$\s?(\d+(?:,\d+)?)\s?M\b", _m, texto)
+    return re.sub(r"\$\s?(\d{1,3}(?:\.\d{3})+)(?![\d,])", _p, t)
+
+
 def a_html(texto: str) -> str:
     """Texto plano de la IA → HTML seguro (solo **negrita**)."""
     t = html.escape(texto).replace("\n\n", "<br>").replace("\n", " ")
@@ -226,7 +237,7 @@ def explicar(tipo: str, datos: dict, respaldo_html: str) -> tuple[str, str]:
         return respaldo_html, "fuera"
     texto, motivo = _explicar_cache(tipo, json.dumps(datos, ensure_ascii=False, sort_keys=True, default=str))
     if texto:
-        return a_html(texto), "ia"
+        return a_html(normalizar_montos(texto)), "ia"
     return respaldo_html, "fuera" if motivo == "error" else "reglas"
 
 
@@ -315,7 +326,7 @@ def responder(historial: list[dict], contexto: dict) -> tuple[str, str]:
         return prefijo + T.IA_RESP_FILTRADA, "reglas"
     if not cifras_ok(texto, [contexto, consultas]):
         return prefijo + T.IA_RESP_SIN_CIFRA, "reglas"
-    return prefijo + a_html(texto), "ia"
+    return prefijo + a_html(normalizar_montos(texto)), "ia"
 
 
 def elegir_opcion(pregunta: str, respuesta: str, opciones: dict[str, str]) -> str | None:
