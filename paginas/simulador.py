@@ -398,7 +398,7 @@ def vista_resultado() -> None:
     y_si(resp, pf, pi)
 
     # Aviso y ruta humana
-    st.html(f'<div class="aviso-res">{T.AVISO_ORIENTATIVO_HTML}</div>' + C.ruta_humana_html())
+    st.html(C.ruta_humana_html())   # el aviso «Uso orientativo» ya sale en el pie de página
 
 
 # ---------------------------------------------------------------------------
@@ -516,6 +516,7 @@ VISTAS = {"inicio": vista_inicio, "preguntas": vista_preguntas, "resumen": vista
 def flujo() -> None:
     ss.setdefault("sim_paso", "inicio")   # un rerun solo del fragmento (sesión reiniciada) no ejecuta el inicio del script
     ss.setdefault("sim_resp", {})
+    ss.setdefault("sim_i", 0)             # «Empezar de nuevo» borra todas las claves sim_*; sin esto vista_preguntas falla (KeyError)
     VISTAS.get(ss["sim_paso"], vista_inicio)()
 
 
