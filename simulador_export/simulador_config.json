@@ -1,7 +1,7 @@
 {
   "descripcion": "Configuración del simulador de la tesis (LightGBM ingreso + formalidad), versión v4 sin_como (28 nov 2026): sin tipo_contrato, medio de consecución, lugar de trabajo ni minutos de desplazamiento. Formalidad: etiqueta 'garantías del puesto' v4, 100% de la base. Ingreso: ingreso REAL en pesos de dic 2025 (IPC DANE), entrenado con ingresos observados (sin imputados).",
   "version": "v4_sin_como",
-  "generado": "2026-11-28 20:30:51",
+  "generado": "2026-11-29 19:40:18",
   "lightgbm_r": "4.6.0",
   "n_filas_entrenamiento": 541539,
   "anio_ref": "2025",
@@ -70,7 +70,7 @@
             },
             "25-34": {
               "q10": -0.592453957266405,
-              "q90": 0.652532554323292,
+              "q90": 0.652532554323291,
               "n": 1670
             },
             "35-44": {
@@ -133,7 +133,7 @@
           },
           "Sin posgrado": {
             "15-17": {
-              "q10": -0.990761460163819,
+              "q10": -0.990761460163821,
               "q90": 0.838756147558663,
               "n": 2015
             },
@@ -196,7 +196,7 @@
       "n_bloqueo": 3,
       "n_raro": 50,
       "n_nivel_raro": 100,
-      "descripcion": "E1 edad fuera de [min,max] | E2 edad < edad_min_plausible del nivel (primera edad con >= n_bloqueo casos) | E3 par con < n_bloqueo casos | -> BLOQUEAN. A2 edad fuera de [p1,p99] del nivel (edad_x_nivel se usa solo para E2) | A3 par con n_bloqueo <= n < n_raro | A5 categoría con < n_nivel_raro casos -> ADVIERTEN."
+      "descripcion": "E1 edad fuera de [min,max] | E2 edad < edad_min_plausible del nivel (primera edad con >= n_bloqueo casos) | E3 par con < n_bloqueo casos | -> BLOQUEAN. A2 edad fuera de [p1,p99] del nivel (edad_x_nivel se usa solo para E2) | A3 par con n_bloqueo <= n < n_raro | A5 categoría con < n_nivel_raro casos | A6 departamento solo-capital con zona Cabecera -> ADVIERTEN."
     },
     "edad": {
       "min": 15,
@@ -1648,6 +1648,135 @@
           },
           "Universitaria": {
             "Sí": 108673
+          }
+        }
+      },
+      "departamento_zona": {
+        "var_a": "departamento",
+        "var_b": "zona",
+        "conteos": {
+          "Amazonas": {
+            "Cabecera": 2095
+          },
+          "Antioquia": {
+            "Cabecera": 41446,
+            "Resto": 3222
+          },
+          "Arauca": {
+            "Cabecera": 2435
+          },
+          "Atlántico": {
+            "Cabecera": 22685,
+            "Resto": 1376
+          },
+          "Bogotá D.C.": {
+            "Cabecera": 26471,
+            "Resto": 370
+          },
+          "Bolívar": {
+            "Cabecera": 17085,
+            "Resto": 1127
+          },
+          "Boyacá": {
+            "Cabecera": 19294,
+            "Resto": 1552
+          },
+          "Caldas": {
+            "Cabecera": 31106,
+            "Resto": 2078
+          },
+          "Caquetá": {
+            "Cabecera": 14177,
+            "Resto": 1764
+          },
+          "Casanare": {
+            "Cabecera": 4296
+          },
+          "Cauca": {
+            "Cabecera": 16164,
+            "Resto": 1161
+          },
+          "Cesar": {
+            "Cabecera": 14342,
+            "Resto": 958
+          },
+          "Chocó": {
+            "Cabecera": 11934,
+            "Resto": 749
+          },
+          "Córdoba": {
+            "Cabecera": 15492,
+            "Resto": 1150
+          },
+          "Cundinamarca": {
+            "Cabecera": 10460,
+            "Resto": 2912
+          },
+          "Guainía": {
+            "Cabecera": 1436
+          },
+          "Guaviare": {
+            "Cabecera": 3399
+          },
+          "Huila": {
+            "Cabecera": 15608,
+            "Resto": 607
+          },
+          "La Guajira": {
+            "Cabecera": 10906,
+            "Resto": 799
+          },
+          "Magdalena": {
+            "Cabecera": 15826,
+            "Resto": 967
+          },
+          "Meta": {
+            "Cabecera": 20744,
+            "Resto": 1778
+          },
+          "Nariño": {
+            "Cabecera": 24205,
+            "Resto": 1489
+          },
+          "Norte de Santander": {
+            "Cabecera": 13029,
+            "Resto": 668
+          },
+          "Putumayo": {
+            "Cabecera": 1284
+          },
+          "Quindío": {
+            "Cabecera": 18373,
+            "Resto": 2382
+          },
+          "Risaralda": {
+            "Cabecera": 28743,
+            "Resto": 2084
+          },
+          "San Andrés": {
+            "Cabecera": 8439
+          },
+          "Santander": {
+            "Cabecera": 27075,
+            "Resto": 2097
+          },
+          "Sucre": {
+            "Cabecera": 15155,
+            "Resto": 924
+          },
+          "Tolima": {
+            "Cabecera": 15298,
+            "Resto": 1431
+          },
+          "Valle del Cauca": {
+            "Cabecera": 31901,
+            "Resto": 2671
+          },
+          "Vaupés": {
+            "Cabecera": 2330
+          },
+          "Vichada": {
+            "Cabecera": 1990
           }
         }
       }
