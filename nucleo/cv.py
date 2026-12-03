@@ -126,7 +126,7 @@ def anonimizar(texto: str) -> str:
     for l in lineas:
         n = _norm(l)
         if re.search(r"nombre|c\.?c\.?\b|cedula|documento|identificacion|direccion|calle|carrera|\bcra\b|\bcl\b|#|barrio|"
-                     r"correo|e-?mail|telefono|celular|movil|whatsapp|linkedin|github|referencias? (personal|familiar|laboral)", n):
+                     r"correo|e-?mail|\btel\b|\btel\.|telefono|celular|movil|whatsapp|linkedin|github|referencias? (personal|familiar|laboral)", n):
             continue
         l = re.sub(r"\S+@\S+", "[correo]", l)
         l = re.sub(r"https?://\S+|www\.\S+", "[enlace]", l)
